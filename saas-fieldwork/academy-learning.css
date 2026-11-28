@@ -1,0 +1,47 @@
+.academy-learning{display:grid;gap:18px}
+.academy-learning h1{font-size:clamp(2rem,4.4vw,3.5rem)}
+.academy-learning h2{margin:0}
+.academy-learning p:last-child{margin-bottom:0}
+.learning-panel,.learning-intro,.next-lesson,.finder-results{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  padding:clamp(15px,2.8vw,26px);
+}
+.learning-intro{border-top:4px solid var(--green)}
+.learning-intro p:not(.meta){max-width:64ch;color:var(--muted)}
+.learning-actions,.next-lesson,.dashboard-path{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.learning-actions{justify-content:flex-start}
+.next-lesson{background:#e5f7ef;border-color:#b7d8ca}
+.next-lesson p{margin:0 0 4px}
+.path-progress-panel{display:grid;gap:10px}
+.dashboard-path{align-items:center}
+.dashboard-path h3,.dashboard-path p{margin:0 0 6px}
+.dashboard-path div{flex:1;min-width:min(100%,230px)}
+.dashboard-path progress{max-width:37ch;margin:0}
+.outcomes-list{padding-left:20px}
+.outcomes-list li{margin-top:10px}
+.outcomes-list p{color:var(--muted)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+.finder{margin:25px 0;gap:9px}
+.finder-controls{display:flex;flex-wrap:wrap;gap:11px}
+.finder-controls label,#capstone-form label{display:grid;gap:6px;font-weight:650}
+.finder-controls label{flex:1 1 190px}
+.finder-results{margin:0;padding:10px 16px;list-style:none}
+.finder-results:empty{display:none}
+.finder-results li{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px 0}
+.finder-results li + li{border-top:1px solid var(--line)}
+.finder-results small{display:block;color:var(--muted);font-size:.875rem}
+.finder-results span{color:var(--muted);font-size:.875rem}
+#capstone-form{display:grid;gap:13px;max-width:42rem}
+#capstone-form button{justify-self:start}
+#capstone-form label :is(input,select,textarea){border-color:#697b89}
+#capstone-form textarea{width:100%;font: .9rem/1.55 ui-monospace,monospace;padding:10px;border-radius:8px}
+.capstone-output{background:#152433;color:#f6fffb;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px;border-radius:8px;margin:0 0 10px;font:.9rem/1.5 ui-monospace,monospace}
+#capstone-result:not(:empty){margin-top:15px;padding:13px;background:#e5f7ef;border-radius:8px}
+
+.capstone-workflow{list-style:none;counter-reset:pagination;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;padding:0;margin:14px 0 18px}
+.capstone-workflow li{counter-increment:pagination;display:grid;align-content:start;gap:4px;padding:.75rem;border:1px solid #cde0d8;border-radius:8px;background:#f2f8f5}
+.capstone-workflow li::before{content:counter(pagination);color:var(--green);font-weight:700;font-size:.875rem}
+.capstone-workflow span{color:var(--muted);font-size:.9rem}
+@media(max-width:650px){.capstone-workflow{grid-template-columns:1fr}}
