@@ -223,6 +223,23 @@
       .artifact-box, .assessment-box { padding: 24px; }
       .tier { flex-direction: column; align-items: flex-start; gap: 16px; }
     }
+
+    .fieldwork-case { scroll-margin-top: 72px; }
+    .fieldwork-case .meta-grid { margin-bottom: 32px; }
+    .fieldwork-case .content-grid { margin-bottom: 24px; }
+    .fieldwork-case .artifact-box { margin-bottom: 24px; padding: clamp(16px, 4vw, 32px); }
+    .fieldwork-case .artifact-header { gap: 8px 16px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 16px; }
+    .fieldwork-case .artifact-header, .fieldwork-status { color: #b6b6bd; }
+    .fieldwork-case code { font-family: var(--font-mono); }
+    .fieldwork-console { white-space: pre-wrap; overflow-wrap: anywhere; color: #e1e9f6; background: #18181b; padding: 16px; border-radius: 12px; margin: 12px 0; }
+    .fieldwork-console code { font-size: .875rem; }
+    .fieldwork-actions { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin-top: 14px; }
+    .fieldwork-actions button:disabled { opacity: .65; cursor: default; transform: none; }
+    .fieldwork-note { color: #b6b6bd; font-size: .875rem; }
+    @media (max-width: 600px) {
+      .fieldwork-case.cs-main { padding: 22px 16px; }
+      .fieldwork-case .meta-grid { gap: 18px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -302,6 +319,50 @@
       <p class="section-subtitle">Deep dives into end-to-end curriculum systems.</p>
       <span class="nda-footnote">*Proprietary data abstracted for confidentiality.</span>
     </div>
+
+    <article class="cs-main fieldwork-case" id="saas-fieldwork" aria-labelledby="fieldwork-title">
+      <h3 class="cs-title" id="fieldwork-title">SaaS Fieldwork</h3>
+      <p class="cs-desc">A portfolio academy that teaches technical SaaS work through a simulated customer rollout. Learners set up a workspace, connect an API, import data, and investigate a failed sync.</p>
+
+      <div class="meta-grid">
+        <div><div class="meta-label">Curriculum</div><div class="meta-value">4 learning paths · 12 courses</div></div>
+        <div><div class="meta-label">Practice</div><div class="meta-value">4 auto-graded capstones</div></div>
+        <div><div class="meta-label">Audience</div><div class="meta-value">Implementation, integration, and support</div></div>
+        <div><div class="meta-label">Delivery</div><div class="meta-value">Browser labs · SCORM 1.2</div></div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <h4 class="block-title">Instructional design</h4>
+          <p class="block-text">I designed one customer scenario across the four paths so learners can see how a setup decision affects later work. Each course moves from a worked example to guided practice and a scored scenario.</p>
+        </div>
+        <div>
+          <h4 class="block-title">Assessment and progress</h4>
+          <p class="block-text">Each path ends with an independent capstone. A path badge requires all three courses and the capstone. I verified that course completions in the browser demos and the embedded SCORM player both count toward the badge.</p>
+        </div>
+      </div>
+
+      <section class="artifact-box" aria-labelledby="fieldwork-sample-title">
+        <div class="artifact-header"><span>Interactive sample</span><span>API pagination</span></div>
+        <h4 class="block-title" id="fieldwork-sample-title">Collect every active customer</h4>
+        <p>Page one contains two records and a <code>next_cursor</code>. Fetch the next page to find the remaining record and check whether the export is complete.</p>
+        <pre class="fieldwork-console"><code id="fieldwork-response">GET /v1/customers?status=active
+{
+  "data": [{"id":"cus_101"},{"id":"cus_103"}],
+  "next_cursor": "relay-2"
+}</code></pre>
+        <p class="fieldwork-status" id="fieldwork-status" role="status">Page 1 · 2 unique records collected.</p>
+        <div class="fieldwork-actions">
+          <button type="button" class="btn-primary" id="fieldwork-next">Fetch next page</button>
+          <button type="button" class="btn-secondary" id="fieldwork-reset" disabled>Reset sample</button>
+        </div>
+      </section>
+
+      <div class="fieldwork-actions">
+        <a class="btn-secondary" href="https://launchpad-technical-academy.rusticpeacock1.chatgpt.site">Open SaaS Fieldwork</a>
+        <p class="fieldwork-note">Full academy access is restricted to approved viewers.</p>
+      </div>
+    </article>
 
     <div class="tabs-container">
       <div class="tabs-header">
@@ -559,6 +620,29 @@
   </footer>
 
   <script>
+    const fieldworkResponse = document.getElementById('fieldwork-response');
+    const fieldworkFirstPage = fieldworkResponse.textContent;
+    const fieldworkStatus = document.getElementById('fieldwork-status');
+    const fieldworkNext = document.getElementById('fieldwork-next');
+    const fieldworkReset = document.getElementById('fieldwork-reset');
+
+    fieldworkNext.addEventListener('click', () => {
+      fieldworkResponse.textContent = 'GET /v1/customers?status=active&cursor=relay-2\n' +
+        JSON.stringify({data:[{id:'cus_104'}],next_cursor:null}, null, 2);
+      fieldworkStatus.textContent = 'Export complete · 3 unique active customers collected across 2 pages.';
+      fieldworkNext.disabled = true;
+      fieldworkReset.disabled = false;
+      fieldworkReset.focus();
+    });
+
+    fieldworkReset.addEventListener('click', () => {
+      fieldworkResponse.textContent = fieldworkFirstPage;
+      fieldworkStatus.textContent = 'Page 1 · 2 unique records collected.';
+      fieldworkNext.disabled = false;
+      fieldworkReset.disabled = true;
+      fieldworkNext.focus();
+    });
+
     function copyEmail(btn) {
       navigator.clipboard.writeText("akshaychougule581@gmail.com").then(() => {
         const originalText = btn.innerText;
