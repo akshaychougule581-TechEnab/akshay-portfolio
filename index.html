@@ -358,7 +358,7 @@
       </section>
 
       <div class="fieldwork-actions">
-        <a class="btn-secondary" href="saas-fieldwork/" target="_blank" rel="noopener">Open SaaS Fieldwork</a>
+        <a class="btn-secondary" id="fieldwork-open" href="saas-fieldwork/" target="_blank" rel="noopener" aria-label="Open SaaS Fieldwork in a new window">Open SaaS Fieldwork</a>
       </div>
     </article>
 
@@ -618,6 +618,18 @@
   </footer>
 
   <script>
+    document.getElementById('fieldwork-open').addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      // A popup request asks the browser for a window. Keep the link's default as a fallback.
+      const academyWindow = window.open('about:blank', '_blank', 'popup,width=1200,height=850');
+      if (!academyWindow) return;
+
+      academyWindow.opener = null;
+      academyWindow.location.replace(event.currentTarget.href);
+      event.preventDefault();
+    });
+
     const fieldworkResponse = document.getElementById('fieldwork-response');
     const fieldworkFirstPage = fieldworkResponse.textContent;
     const fieldworkStatus = document.getElementById('fieldwork-status');
