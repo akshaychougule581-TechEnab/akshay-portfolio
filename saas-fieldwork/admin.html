@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LMS Admin | SaaS Fieldwork</title>
+<link rel="stylesheet" href="admin.css">
+<script defer src="integrations/content.js"></script>
+<script defer src="integrations/paths.js"></script>
+<script defer src="admin.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><span aria-hidden="true">◈</span> SaaS Fieldwork</a><a href="./#learning">Learner view</a></header>
+<main>
+  <h1>LMS administration</h1>
+  <p class="notice">Portfolio demo. All learners are fictional. This sign-in controls the demo view in this tab. Enrollment changes stay in this browser. Use sample data only.</p>
+  <section class="panel" id="login-panel" aria-labelledby="sign-in-title">
+    <h2 id="sign-in-title">Administrator sign-in</h2>
+    <p>Demo username <code>admin</code> · Demo password <code>fieldwork-demo</code></p>
+    <form id="admin-login">
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in to demo</button>
+      <p id="login-error" role="alert"></p>
+    </form>
+  </section>
+  <section id="dashboard" hidden aria-labelledby="dashboard-title">
+    <div class="row"><h2 id="dashboard-title" tabindex="-1">Enrollment dashboard</h2><button class="secondary" id="logout">Sign out</button></div>
+    <dl class="stats">
+      <div><dt>Demo learners</dt><dd id="learners-count"></dd></div>
+      <div><dt>Course enrollments</dt><dd id="enrollments-count"></dd></div>
+      <div><dt>Completed enrollments</dt><dd id="completed-count"></dd></div>
+    </dl>
+    <section class="panel cohort" aria-labelledby="cohort-title">
+      <h3 id="cohort-title">Demo cohort</h3>
+      <div class="filters">
+        <label>Find learner <input id="learner-search" type="search" placeholder="Search by name or role"></label>
+        <label>Filter by learning path <select id="path-filter"></select></label>
+      </div>
+      <p id="result-count" role="status"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable cohort table">
+        <table>
+          <caption class="visually-hidden">Demo cohort enrollments and progress</caption>
+          <thead><tr><th scope="col">Learner</th><th scope="col">Role</th><th scope="col">Courses passed</th><th scope="col">Manage</th></tr></thead>
+          <tbody id="roster"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel" id="manage-panel" hidden aria-labelledby="manage-title">
+      <div class="row"><h3 id="manage-title" tabindex="-1"></h3><button id="close-manage" class="secondary">Close</button></div>
+      <ul id="course-list"></ul>
+      <form id="enroll-form">
+        <label>Additional course <select name="course" required></select></label>
+        <button type="submit">Enroll learner</button>
+      </form>
+      <p id="save-feedback" role="status"></p>
+    </section>
+  </section>
+</main>
+</body>
+</html>
