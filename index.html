@@ -225,6 +225,13 @@
     }
 
     .fieldwork-case { scroll-margin-top: 72px; }
+    .fieldwork-build { margin: 0 0 32px; }
+    .fieldwork-build-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 30px; padding-left: 22px; }
+    .fieldwork-build-list li { padding: 10px 0 0 4px; border-top: 1px solid var(--border-color); }
+    .fieldwork-build-list li::marker { color: var(--accent-primary); font-weight: 600; }
+    .fieldwork-build-list h5 { color: var(--text-main); font-size: 16px; margin-bottom: 6px; }
+    .fieldwork-build-list p { color: #b6b6bd; font-size: 15px; line-height: 1.6; }
+    @media (max-width: 768px) { .fieldwork-build-list { grid-template-columns: 1fr; } }
     .fieldwork-case .meta-grid { margin-bottom: 32px; }
     .fieldwork-case .content-grid { margin-bottom: 24px; }
     .fieldwork-case .artifact-box { margin-bottom: 24px; padding: clamp(16px, 4vw, 32px); }
@@ -340,6 +347,17 @@
           <p class="block-text">Each path ends with an independent capstone. A path badge requires all three courses and the capstone. I verified that course completions in the browser demos and the embedded SCORM player both count toward the badge.</p>
         </div>
       </div>
+
+      <section class="fieldwork-build" aria-labelledby="fieldwork-build-title">
+        <h4 class="block-title" id="fieldwork-build-title">How I built the academy</h4>
+        <p class="block-text">I used vibe coding as an iterative development workflow. I defined the learning experience and acceptance criteria, used ChatGPT and Codex to turn those requirements into working features, and refined each version using what I saw in the browser.</p>
+        <ol class="fieldwork-build-list">
+          <li><h5>Draft the curriculum and prototype one path</h5><p>I mapped the audience, skills, and course sequence, then started with REST APIs and Integrations. A shared fictional customer rollout gave the API request, pagination, and webhook labs a reason to exist. I expanded to four paths after testing the first set of browser lessons and SCORM packages.</p></li>
+          <li><h5>Design the front end around learner tasks</h5><p>I used AI-assisted coding to build and refine the HTML, CSS, and JavaScript. I reviewed the layout in the browser, replaced a crowded dashboard-style homepage with a simpler academy landing page, and added role-based routes, a searchable catalog, and a clear next step in My Learning.</p></li>
+          <li><h5>Build the logic behind scoring and progress</h5><p>I chose a static architecture for the portfolio demo. JavaScript simulates API responses, checks capstone submissions against expected results, and awards badges after the required courses and capstone are passed. Browser storage holds progress and scores. The embedded SCORM 1.2 player launches course packages and reports completion, scores, and resume data. The demo runs without a server-side database or learner accounts.</p></li>
+          <li><h5>Test the behavior and publish</h5><p>I used concrete checks to guide each iteration. An export that stops after page one must fail. Following the cursor and collecting every expected record must pass. A SCORM course pass must count toward the same path badge as a browser lesson pass. After testing those flows, I deployed the academy on GitHub Pages and linked it from this portfolio.</p></li>
+        </ol>
+      </section>
 
       <section class="artifact-box" aria-labelledby="fieldwork-sample-title">
         <div class="artifact-header"><span>Interactive sample</span><span>API pagination</span></div>
