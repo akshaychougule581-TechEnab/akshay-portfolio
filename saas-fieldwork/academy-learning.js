@@ -105,10 +105,28 @@ function renderAcademyProgress() {
   </div>`;
 }
 
+const pathBadgeSymbols = {
+  foundations: '◇',
+  integrations: '{ }',
+  'data-and-reporting': '▥',
+  troubleshooting: '⌕'
+};
+
 function renderPathBadges() {
   const earned = learningPaths.filter(path => academyPathProgress(path).badge);
   if (!earned.length) return '<p class="muted">Pass all three courses and the capstone in a learning path to earn its SaaS Fieldwork badge.</p>';
-  return `<div class="badge-grid">${earned.map(path => `<article class="learning-panel"><p class="meta">SaaS Fieldwork path badge</p><h3>${path.title}</h3><p>Three courses passed · Capstone passed</p><a class="text-link" href="#capstone/${path.id}">Review capstone</a></article>`).join('')}</div>`;
+  return `<div class="badge-grid">${earned.map(path => `
+    <article class="path-badge" data-path-badge="${path.id}">
+      <div class="path-badge-emblem">
+        <div class="path-badge-shield" aria-hidden="true"></div>
+        <div class="path-badge-issuer">SaaS Fieldwork</div>
+        <span class="path-badge-symbol" aria-hidden="true">${pathBadgeSymbols[path.id] ?? '◇'}</span>
+        <h3 class="path-badge-ribbon">${path.title}</h3>
+        <span class="path-badge-star" aria-hidden="true">★</span>
+      </div>
+      <p>3 courses and capstone passed</p>
+      <a class="text-link" href="#capstone/${path.id}" aria-label="Review capstone for ${path.title}">Review capstone</a>
+    </article>`).join('')}</div>`;
 }
 
 function renderCourseFinder() {

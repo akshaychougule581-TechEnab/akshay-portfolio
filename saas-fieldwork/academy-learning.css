@@ -22,7 +22,90 @@
 .outcomes-list{padding-left:20px}
 .outcomes-list li{margin-top:10px}
 .outcomes-list p{color:var(--muted)}
-.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+.badge-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));
+  gap:14px;
+  margin:16px 0 24px;
+}
+.path-badge{
+  --badge-light:#157368;
+  --badge-dark:#06443b;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  padding:18px 8px 16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  text-align:center;
+}
+.path-badge[data-path-badge="integrations"]{--badge-light:#5b55b1;--badge-dark:#322779}
+.path-badge[data-path-badge="data-and-reporting"]{--badge-light:#256cad;--badge-dark:#153d72}
+.path-badge[data-path-badge="troubleshooting"]{--badge-light:#9a3c61;--badge-dark:#60243d}
+.path-badge-emblem{
+  --shield-shape:polygon(50% 0,65% 2%,79% 7%,91% 15%,98% 24%,100% 29%,100% 75%,50% 100%,0 75%,0 29%,2% 24%,9% 15%,21% 7%,35% 2%);
+  isolation:isolate;
+  position:relative;
+  display:grid;
+  grid-template-rows:18px 40px 50px 25px;
+  align-content:center;
+  justify-items:center;
+  align-items:center;
+  width:min(100%,193px);
+  min-height:174px;
+  margin-bottom:5px;
+  color:#fff;
+  filter:drop-shadow(0 3px 3px #172d3826);
+}
+.path-badge-shield,.path-badge-shield::before,.path-badge-shield::after{
+  position:absolute;
+  clip-path:var(--shield-shape);
+}
+.path-badge-shield{
+  z-index:-1;
+  inset:0 12%;
+  background:linear-gradient(155deg,var(--badge-light),var(--badge-dark));
+}
+.path-badge-shield::before,.path-badge-shield::after{content:""}
+.path-badge-shield::before{inset:4px;background:#ffffff96}
+.path-badge-shield::after{inset:6px;background:linear-gradient(155deg,var(--badge-light),var(--badge-dark))}
+.path-badge-issuer{
+  font-size:.69rem;
+  font-weight:750;
+  line-height:1;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+.path-badge-symbol{
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border:1px solid #ffffff96;
+  border-radius:50%;
+  font:700 1.12rem/1 ui-monospace,monospace;
+  white-space:nowrap;
+}
+.path-badge .path-badge-ribbon{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:43px;
+  margin:0;
+  padding:4px 18px;
+  background:linear-gradient(180deg,#ffe79c,#ffc452);
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+  color:#382306;
+  font-size:.91rem;
+  font-weight:800;
+  line-height:1.15;
+}
+.path-badge-star{font-size:1rem;line-height:1}
+.path-badge > p{margin:0;color:var(--muted);font-size:.875rem}
+.path-badge .text-link{font-size:.875rem}
 .finder{margin:25px 0;gap:9px}
 .finder-controls{display:flex;flex-wrap:wrap;gap:11px}
 .finder-controls label,#capstone-form label{display:grid;gap:6px;font-weight:650}
