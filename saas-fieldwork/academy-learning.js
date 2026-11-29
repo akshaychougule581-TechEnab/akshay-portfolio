@@ -112,10 +112,9 @@ const pathBadgeSymbols = {
   troubleshooting: '⌕'
 };
 
-function renderPathBadges() {
-  const earned = learningPaths.filter(path => academyPathProgress(path).badge);
-  if (!earned.length) return '<p class="muted">Pass all three courses and the capstone in a learning path to earn its SaaS Fieldwork badge.</p>';
-  return `<div class="badge-grid">${earned.map(path => `
+function renderPathBadges(paths = learningPaths.filter(path => academyPathProgress(path).badge)) {
+  if (!paths.length) return '<p class="muted">Pass all three courses and the capstone in a learning path to earn its SaaS Fieldwork badge.</p>';
+  return `<div class="badge-grid">${paths.map(path => `
     <article class="path-badge" data-path-badge="${path.id}">
       <div class="path-badge-emblem">
         <div class="path-badge-shield" aria-hidden="true"></div>

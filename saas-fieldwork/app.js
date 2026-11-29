@@ -85,8 +85,15 @@ function render() {
     return;
   }
   if(page === 'credentials') {
+    if(id === 'preview') {
+      view.innerHTML = `<h1>Learning path badge preview</h1>
+        <p class="muted">Sample learner view after passing all 12 courses and four capstones. Your own progress is tracked on the earned badges page.</p>
+        ${renderPathBadges(learningPaths)}
+        <a class="btn" href="#credentials">Back to my earned badges</a>`;
+      return;
+    }
     const items = courses.filter(passed);
-    view.innerHTML = '<h1>Badges and certificates</h1><h2>Learning path badges</h2>' + renderPathBadges() + '<div class="row"><h2>Standalone lesson certificates</h2></div><p class="muted">Pass every lesson check in a standalone course to earn its portfolio demo certificate.</p>' + (items.length ? '<div class="grid">' + items.map(c => `<article class="card"><div class="art">☆</div><h3>${c.title}</h3><p>Course completion certificate</p><button data-cert="${c.id}">Print certificate</button></article>`).join('') + '</div>' : '<div class="sheet">Your earned certificates will appear here.</div>');
+    view.innerHTML = '<h1>Badges and certificates</h1><h2>Learning path badges</h2>' + renderPathBadges() + '<p><a class="text-link" href="#credentials/preview">Preview all four badges</a></p><div class="row"><h2>Standalone lesson certificates</h2></div><p class="muted">Pass every lesson check in a standalone course to earn its portfolio demo certificate.</p>' + (items.length ? '<div class="grid">' + items.map(c => `<article class="card"><div class="art">☆</div><h3>${c.title}</h3><p>Course completion certificate</p><button data-cert="${c.id}">Print certificate</button></article>`).join('') + '</div>' : '<div class="sheet">Your earned certificates will appear here.</div>');
     return;
   }
   if(page === 'course' && course) {
