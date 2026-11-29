@@ -36,7 +36,6 @@ body:has(.academy-landing) > main { margin:0; }
 .masthead-brand b { display:grid; place-items:center; width:31px; height:31px; border-radius:6px; background:#e3f3ec; color:var(--green); }
 .masthead-inner nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; margin:0; }
 .masthead-inner nav a { padding:8px 10px; }
-.masthead-mode { white-space:nowrap; border-color:#a4c5b9; color:var(--green); }
 
 .academy-landing { gap:clamp(28px,4vw,50px); }
 .academy-intro {
@@ -154,7 +153,6 @@ body:has(.academy-landing) > main { margin:0; }
   .masthead-inner nav { grid-column:1 / -1; grid-row:2; justify-content:flex-start; }
   .masthead-inner nav a { padding:8px 7px; }
   .masthead-brand { font-size:1.05rem; gap:6px; }
-  .masthead-mode { padding:8px 10px; }
 }
 @media (max-width:520px) {
   .landing { gap:26px; }

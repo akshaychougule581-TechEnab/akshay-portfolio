@@ -1,0 +1,28 @@
+.academy-mode-switch{
+  display:inline-flex;
+  align-items:center;
+  justify-self:end;
+  margin-inline-start:auto;
+  gap:3px;
+  flex:none;
+  padding:3px;
+  border:1px solid #b0c7bd;
+  border-radius:9px;
+  background:#f0f6f3;
+}
+.academy-mode-switch a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:4px 11px;
+  border-radius:6px;
+  color:#194d3e;
+  text-decoration:none;
+  font-size:.875rem;
+  font-weight:700;
+  white-space:nowrap;
+}
+.academy-mode-switch a:hover{background:#dceee6}
+.academy-mode-switch a[aria-current="true"]{background:#0f604e;color:#fff}
+@media(max-width:360px){.academy-mode-switch a{padding-inline:8px}}

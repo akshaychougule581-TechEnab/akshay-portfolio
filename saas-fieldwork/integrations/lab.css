@@ -63,5 +63,3 @@ textarea{width:100%;font:inherit;color:inherit;border:1px solid #a8b9c4;border-r
 @media(max-width:550px){.badge-steps{grid-template-columns:1fr}.badge-steps > b{line-height:1}}
 
 .top-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-inline-start:auto}
-.top .mode-switch{display:inline-flex;align-items:center;min-height:42px;padding:6px 12px;border:1px solid #a4c5b9;border-radius:8px;text-decoration:none}
-.top .mode-switch:hover{background:#e5f7ef}
