@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akshay Chougule | Technical Enablement Architect</title>
+  <title>Akshay Chougule | Technical Enablement Portfolio</title>
+  <meta name="description" content="Case studies and interactive samples by Akshay Chougule in technical enablement, customer education, and learning design for SaaS and industrial data platforms.">
   <style>
     :root {
       /* Apple Pro Dark Theme Palette */
@@ -246,6 +247,54 @@
       .fieldwork-case.cs-main { padding: 22px 16px; }
       .fieldwork-case .meta-grid { gap: 18px 12px; }
     }
+
+    .impact-title { font-size: clamp(1.35rem, 3vw, 2rem); margin: 0 0 1rem; }
+    .impact-grid { margin: 0 0 clamp(3rem, 7vw, 6rem); }
+    .impact-grid .stat-card { display: flex; flex-direction: column-reverse; gap: .35rem; }
+    .impact-grid dd { margin: 0; }
+    .impact-grid dt { color: #bebec5; text-transform: none; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .feature-card { overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 18px; }
+    .card-visual { min-height: 10rem; }
+    .shot-card { display: grid; align-items: center; padding: .8rem; background: #dcece5; }
+    .shot-card img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+    .flow-card { display: grid; align-items: center; padding: .85rem; background: #101a27; }
+    .feature-card:last-child .flow-card { background: #271d15; }
+    .card-copy { padding: 1.25rem; }
+    .card-copy h3 { font-size: 1.25rem; line-height: 1.22; margin: .4rem 0 .6rem; }
+    .card-copy a { text-decoration: none; }
+    .card-copy a:hover { text-decoration: underline; }
+    .card-copy > p:last-child, .artifact-gallery figcaption, .case-flow figcaption, .profile-section p:not(.meta-label) { color: #c3c3ca; line-height: 1.55; }
+    .visual-flow { display: flex; gap: .7rem; align-items: stretch; justify-content: center; list-style: none; padding: 0; margin: 0; }
+    .visual-flow li { position: relative; flex: 1; display: grid; place-items: center; text-align: center; min-height: 3.4rem; padding: .4rem .25rem; font-size: .83rem; font-weight: 650; line-height: 1.25; background: #1a2b41; border: 1px solid #496685; border-radius: .45rem; color: #eef6ff; overflow-wrap: anywhere; }
+    .visual-flow li + li::before { content: ""; position: absolute; width: .7rem; height: 1px; inset: 50% auto auto -.72rem; background: #7395bb; }
+    .visual-flow.amber li { background: #3b2a1a; border-color: #9c7547; color: #fff1df; }
+    .visual-flow.amber li + li::before { background: #c29560; }
+    .artifact-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.4rem; margin: 0 0 2rem; }
+    .artifact-gallery figure, .case-flow { margin: 0; }
+    .artifact-gallery img { display: block; width: 100%; height: auto; border-radius: .55rem; border: 1px solid #56565b; }
+    .artifact-gallery figcaption, .case-flow figcaption { margin-top: .6rem; font-size: .95rem; }
+    .case-flow { padding: 1rem; margin-bottom: 1.35rem; border-radius: .65rem; background: #111722; }
+    .more-work { margin-top: 3.5rem; }
+    .more-work h2 { margin-bottom: 1rem; }
+    .profile-section { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1rem, 3vw, 3rem); align-items: start; padding: 2.25rem 0; border-top: 1px solid var(--border-color); }
+    .profile-section h2, .profile-section h3 { margin: 0 0 .65rem; }
+    .profile-section p + p { margin-top: .5rem; }
+    #projects, #saas-fieldwork, .tab-content, .profile-section { scroll-margin-top: 5rem; }
+    :focus-visible { outline: 2px solid #83c6ff; outline-offset: 4px; }
+    @media (max-width: 800px) {
+      .feature-grid, .profile-section { grid-template-columns: 1fr; }
+      .card-visual { min-height: 6rem; }
+      .shot-card img { max-width: 30rem; margin-inline: auto; }
+    }
+    @media (max-width: 580px) {
+      .artifact-gallery { grid-template-columns: 1fr; }
+       nav { height: auto; min-height: 48px; }
+      .nav-content { flex-wrap: wrap; height: auto; padding-block: .6rem; gap: .3rem; }
+      .nav-links { gap: .7rem; flex-wrap: wrap; }
+      .nav-links a { margin-left: 0; }
+      #projects, #saas-fieldwork, .tab-content, .profile-section { scroll-margin-top: 6.5rem; }
+    }
   </style>
 </head>
 <body>
@@ -255,8 +304,10 @@
     <div class="nav-content">
       <div class="logo">Akshay Chougule</div>
       <div class="nav-links">
-        <a href="#projects">Work Samples</a>
-        <a href="https://www.linkedin.com/in/chouguleakshay/" target="_blank">LinkedIn</a>
+        <a href="#projects">Work</a>
+        <a href="#learning-lab">Learning Lab</a>
+        <a href="#profile">About</a>
+        <a href="assets/Akshay_Chougule_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </div>
     </div>
   </nav>
@@ -265,9 +316,9 @@
   <header class="hero" id="about">
     <div class="container">
       <span class="hero-pretitle">Academy Engineer & Instructional Designer</span>
-      <h1><span class="gradient">Bridging complex engineering</span> <br>with human performance.</h1>
+      <h1>I build hands-on learning for <span class="gradient">SaaS and data platforms.</span></h1>
       <p class="hero-bio">
-        8+ years of experience designing and scaling technical enablement solutions across SaaS, Industrial Data Platforms, and AI ecosystems. Drawing on foundational experience from Greenway Health, Livspace, and upGrad, I specialize in deconstructing complex APIs, graph data models, and developer workflows into structured, high-retention onboarding programs—accelerated by AI.
+        I’m Akshay Chougule, an Academy Engineer at Cognite. I design customer onboarding, technical courses, and labs that help engineers work with APIs, data models, and industrial workflows.
       </p>
       
       <div class="hero-contacts">
@@ -280,7 +331,7 @@
       
       <div class="hero-actions">
         <a href="#projects" class="btn-primary">Explore Case Studies</a>
-        <button onclick="copyEmail(this)" class="btn-secondary" style="font-family: inherit;">Copy Email</button>
+        <a href="assets/Akshay_Chougule_Resume.pdf" class="btn-secondary" target="_blank" rel="noopener">View résumé (PDF)</a>
       </div>
 
       <div class="tech-stack-banner">
@@ -296,34 +347,46 @@
     </div>
   </header>
 
-  <!-- Stats -->
-  <section class="container">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-val">8+</div>
-        <div class="stat-label">Years SaaS Enablement</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">30%</div>
-        <div class="stat-label">Faster Content Dev via AI</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">40%+</div>
-        <div class="stat-label">Hands-On Lab Engagement</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">Scaled</div>
-        <div class="stat-label">Reduced SME Mentoring</div>
-      </div>
-    </div>
+  <section class="container" aria-labelledby="impact-title">
+    <h2 class="section-title impact-title" id="impact-title">Results across my work</h2>
+    <dl class="stats-grid impact-grid">
+      <div class="stat-card"><dt class="stat-label">Learner satisfaction at Cognite</dt><dd class="stat-val">4.5+/5</dd></div>
+      <div class="stat-card"><dt class="stat-label">On-time delivery at Cognite</dt><dd class="stat-val">95%+</dd></div>
+      <div class="stat-card"><dt class="stat-label">Employees reached by Livspace onboarding</dt><dd class="stat-val">1,000+</dd></div>
+      <div class="stat-card"><dt class="stat-label">Reduction in new-hire ramp time at Livspace</dt><dd class="stat-val">25%</dd></div>
+    </dl>
   </section>
 
-  <!-- Projects (Tabs) -->
-  <section class="container" id="projects">
+  <main class="container" id="projects">
     <div class="section-header">
-      <h2 class="section-title">Enablement Architectures.</h2>
-      <p class="section-subtitle">Deep dives into end-to-end curriculum systems.</p>
-      <span class="nda-footnote">*Proprietary data abstracted for confidentiality.</span>
+      <h2 class="section-title">Featured work</h2>
+      <p class="section-subtitle">See what I built, how I designed it, and what learners do with it.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="card-visual shot-card"><img src="assets/fieldwork-paths.webp" width="1145" height="476" alt="SaaS Fieldwork’s four learning paths and role-based entry points" loading="lazy"></div>
+        <div class="card-copy">
+          <p class="meta-label">Academy design · Independent project</p>
+          <h3><a href="#saas-fieldwork">SaaS Fieldwork</a></h3>
+          <p>A simulated customer rollout across four learning paths, 12 courses, and four auto-graded capstones.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="card-visual flow-card"><ol class="visual-flow blue" role="list"><li>Platform concepts</li><li>Ingestion</li><li>Contextualization</li></ol></div>
+        <div class="card-copy">
+          <p class="meta-label">Customer onboarding</p>
+          <h3><a href="#tab1" data-case-link>Industrial Data Platform Essentials</a></h3>
+          <p>A five-course pathway that builds from data model concepts to hands-on platform workflows.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="card-visual flow-card"><ol class="visual-flow amber" role="list"><li>Entra ID</li><li>GraphQL</li><li>Power BI</li></ol></div>
+        <div class="card-copy">
+          <p class="meta-label">API and BI enablement</p>
+          <h3><a href="#tab3" data-case-link>Pump Reliability Report</a></h3>
+          <p>A lab that guides learners from authentication and industrial data queries to a Power BI report.</p>
+        </div>
+      </article>
     </div>
 
     <article class="cs-main fieldwork-case" id="saas-fieldwork" aria-labelledby="fieldwork-title">
@@ -346,6 +409,17 @@
           <h4 class="block-title">Assessment and progress</h4>
           <p class="block-text">Each path ends with an independent capstone. A path badge requires all three courses and the capstone. I verified that course completions in the browser demos and the embedded SCORM player both count toward the badge.</p>
         </div>
+      </div>
+
+      <div class="artifact-gallery">
+        <figure>
+          <a href="assets/fieldwork-paths.webp"><img src="assets/fieldwork-paths.webp" width="1145" height="476" alt="The Fieldwork curriculum organized by setup, API integration, data import, and troubleshooting" loading="lazy"></a>
+          <figcaption>The academy’s four paths follow the order of a customer rollout.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/fieldwork-lab.webp"><img src="assets/fieldwork-lab.webp" width="1080" height="720" alt="Pagination practice showing a request form alongside its simulated JSON response and next cursor" loading="lazy"></a>
+          <figcaption>The API simulator gives learners the JSON response and cursor they need to make the next request.</figcaption>
+        </figure>
       </div>
 
       <section class="fieldwork-build" aria-labelledby="fieldwork-build-title">
@@ -380,12 +454,14 @@
       </div>
     </article>
 
-    <div class="tabs-container">
-      <div class="tabs-header">
-        <button class="tab-btn active" onclick="openTab('tab1')">Platform Onboarding</button>
-        <button class="tab-btn" onclick="openTab('tab2')">Data Modeling & Agents</button>
-        <button class="tab-btn" onclick="openTab('tab3')">API & BI Integration</button>
-        <button class="tab-btn" onclick="openTab('tab4')">Supply Chain Fundamentals</button>
+    <section class="more-work" id="case-studies" aria-labelledby="more-work-title">
+      <h2 id="more-work-title">Browse case studies by capability</h2>
+      <div class="tabs-container">
+      <div class="tabs-header" aria-label="Choose a case study">
+        <button type="button" class="tab-btn active" data-case="tab1" aria-controls="tab1" aria-pressed="true">Platform Onboarding</button>
+        <button type="button" class="tab-btn" data-case="tab2" aria-controls="tab2" aria-pressed="false">Data Modeling & Agents</button>
+        <button type="button" class="tab-btn" data-case="tab3" aria-controls="tab3" aria-pressed="false">API & BI Integration</button>
+        <button type="button" class="tab-btn" data-case="tab4" aria-controls="tab4" aria-pressed="false">Supply Chain Fundamentals</button>
       </div>
 
       <!-- TAB 1: Platform Onboarding -->
@@ -463,6 +539,8 @@
           <h3 class="cs-title">Enterprise Supply Chain Data Modeling</h3>
           <p class="cs-desc">Synthesized 10+ hours of raw Subject Matter Expert (SME) architecture deep dives into a standardized, developer-grade curriculum focused on graph deployment.</p>
           
+          <figure class="case-flow"><ol class="visual-flow blue" role="list"><li>Read the schema</li><li>Deploy to staging</li><li>Verify graph edges</li></ol><figcaption>Sample lab sequence. Learners check edge direction and target type after staging deployment.</figcaption></figure>
+
           <div class="meta-grid">
             <div><div class="meta-label">Role</div><div class="meta-value">Technical Enablement</div></div>
             <div><div class="meta-label">Scale</div><div class="meta-value">21 Lessons | 5 Labs</div></div>
@@ -505,6 +583,8 @@
           <h3 class="cs-title">Enterprise Data to Python API Integration</h3>
           <p class="cs-desc">Architected a technical lab-driven course for BI engineers teaching how to route complex graph data models into Python via REST, OData, and GraphQL APIs.</p>
           
+          <figure class="case-flow"><ol class="visual-flow amber" role="list"><li>Authenticate</li><li>Query pump data</li><li>Verify the output</li><li>Build the report</li></ol><figcaption>Illustrative lab flow from identity setup to a pump reliability report.</figcaption></figure>
+
           <div class="meta-grid">
             <div><div class="meta-label">Role</div><div class="meta-value">Lead ID / API Enablement</div></div>
             <div><div class="meta-label">Scale</div><div class="meta-value">2 Courses (Core + Migration)</div></div>
@@ -561,6 +641,8 @@
           <h3 class="cs-title">Enterprise Supply Chain Fundamentals</h3>
           <p class="cs-desc">Designed a foundational learning path mapping the business context, scalable data model architecture, and high-performance querying of a supply chain knowledge graph.</p>
           
+          <figure class="case-flow"><ol class="visual-flow blue" role="list"><li>Map the workflow</li><li>Propose an extension</li><li>Check constraints</li></ol><figcaption>Illustrative schema review sequence for a logistics data model extension.</figcaption></figure>
+
           <div class="meta-grid">
             <div><div class="meta-label">Role</div><div class="meta-value">Curriculum Architect</div></div>
             <div><div class="meta-label">Scale</div><div class="meta-value">2 Courses | 8 Lessons</div></div>
@@ -624,8 +706,38 @@
         </div>
       </div>
 
-    </div>
-  </section>
+      </div>
+    </section>
+
+    <section class="profile-section" id="learning-lab" aria-labelledby="lab-title">
+      <div>
+        <p class="meta-label">Personal project · Private prototype</p>
+        <h2 id="lab-title">SaaS Learning Lab</h2>
+        <p>I built a separate learning lab to explore how SaaS products work, earn revenue, and retain customers. It combines a concept map, short scenarios, knowledge checks, and progress tracking.</p>
+      </div>
+      <figure class="case-flow">
+        <ol class="visual-flow blue" role="list"><li>Learn the concept</li><li>Decide in a scenario</li><li>Check understanding</li></ol>
+        <figcaption>The lesson pattern I used to turn SaaS fundamentals into practice.</figcaption>
+      </figure>
+    </section>
+
+    <section class="profile-section" id="profile" aria-labelledby="profile-title">
+      <div>
+        <h2 id="profile-title">About me</h2>
+        <p>I bring eight years of experience across technical enablement and instructional design. At Cognite Academy, I work with product managers and engineers to validate labs and keep training current. Previously, I built training and onboarding at Greenway Health, Livspace, and upGrad.</p>
+        <div class="fieldwork-actions">
+          <a class="btn-secondary" href="assets/Akshay_Chougule_Resume.pdf" target="_blank" rel="noopener">View résumé (PDF)</a>
+          <a class="btn-secondary" href="mailto:akshaychougule581@gmail.com">Email me</a>
+          <a class="btn-secondary" href="https://www.linkedin.com/in/chouguleakshay/">LinkedIn</a>
+        </div>
+      </div>
+      <div>
+        <h3>Tools and certifications</h3>
+        <p>Articulate Rise 360, Storyline 360, Camtasia, Audiate, Skilljar, LearnWorlds, and SCORM 1.2.</p>
+        <p>Certified Cognite Data Fusion Bootcamp Instructor, CDF Fundamentals with Data Modeling, and TechSmith Camtasia Certified.</p>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer>
@@ -671,30 +783,32 @@
       fieldworkNext.focus();
     });
 
-    function copyEmail(btn) {
-      navigator.clipboard.writeText("akshaychougule581@gmail.com").then(() => {
-        const originalText = btn.innerText;
-        btn.innerText = "Email Copied! ✓";
-        btn.style.borderColor = "var(--text-main)";
-        btn.style.backgroundColor = "var(--text-main)";
-        btn.style.color = "var(--bg-base)";
-        setTimeout(() => { 
-          btn.innerText = originalText; 
-          btn.style.backgroundColor = "transparent";
-          btn.style.borderColor = "var(--text-main)";
-          btn.style.color = "var(--text-main)";
-        }, 2000);
-      }).catch(err => {
-        console.error('Failed to copy text: ', err);
+    function showCase(tabId) {
+      const panel = document.getElementById(tabId);
+      if (!panel?.classList.contains('tab-content')) return;
+      document.querySelectorAll('.tab-content').forEach(item => {
+        item.classList.toggle('active', item === panel);
+      });
+      document.querySelectorAll('[data-case]').forEach(button => {
+        const selected = button.dataset.case === tabId;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
       });
     }
-    
-    function openTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      event.currentTarget.classList.add('active');
+
+    document.querySelectorAll('[data-case]').forEach(button => {
+      button.addEventListener('click', () => showCase(button.dataset.case));
+    });
+
+    document.querySelectorAll('[data-case-link]').forEach(link => {
+      link.addEventListener('click', () => showCase(link.hash.slice(1)));
+    });
+
+    function showCaseFromHash() {
+      showCase(window.location.hash.slice(1));
     }
+    window.addEventListener('hashchange', showCaseFromHash);
+    showCaseFromHash();
   </script>
 </body>
 </html>
