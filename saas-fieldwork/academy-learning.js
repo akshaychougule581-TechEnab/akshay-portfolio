@@ -112,7 +112,7 @@ const pathBadgeSymbols = {
   troubleshooting: '⌕'
 };
 
-function renderPathBadges(paths = learningPaths.filter(path => academyPathProgress(path).badge)) {
+function renderPathBadges(paths = learningPaths.filter(path => academyPathProgress(path).badge), isSample = false) {
   if (!paths.length) return '<p class="muted">Pass all three courses and the capstone in a learning path to earn its SaaS Fieldwork badge.</p>';
   return `<div class="badge-grid">${paths.map(path => `
     <article class="path-badge" data-path-badge="${path.id}">
@@ -124,8 +124,43 @@ function renderPathBadges(paths = learningPaths.filter(path => academyPathProgre
         <span class="path-badge-star" aria-hidden="true">★</span>
       </div>
       <p>3 courses and capstone passed</p>
+      <a class="text-link" href="#credentials/${isSample ? 'sample' : 'certificate'}/${path.id}" aria-label="View ${isSample ? 'sample ' : ''}certificate for ${path.title}">View ${isSample ? 'sample ' : ''}certificate</a>
       <a class="text-link" href="#capstone/${path.id}" aria-label="Review capstone for ${path.title}">Review capstone</a>
     </article>`).join('')}</div>`;
+}
+
+function renderPathCertificate(view, pathId, isSample) {
+  const path = learningPaths.find(item => item.id === pathId);
+  const back = isSample ? '#credentials/preview' : '#credentials';
+  if (!path || (!isSample && !academyPathProgress(path).badge)) {
+    view.innerHTML = `<h1>Certificate unavailable</h1>
+      <p class="muted">${path ? 'Pass all three courses and the capstone for this path to unlock your certificate.' : 'Choose a learning path from the badges page.'}</p>
+      <a class="btn" href="${back}">Back to learning path badges</a>`;
+    return;
+  }
+
+  const defaultName = isSample ? 'Sample Learner' : 'Technical Learner';
+  view.innerHTML = `<div class="certificate-toolbar">
+      <a class="text-link" href="${back}">Back to ${isSample ? 'badge preview' : 'my earned badges'}</a>
+      <label for="certificate-name">Name on certificate
+        <input id="certificate-name" type="text" autocomplete="name" maxlength="80" value="${defaultName}">
+      </label>
+      <button class="primary" type="button" id="print-path-certificate">Print or save as PDF</button>
+    </div>
+    <article id="path-certificate" class="path-certificate" aria-labelledby="certificate-title">
+      <p class="certificate-issuer"><span aria-hidden="true">◈</span> SaaS Fieldwork</p>
+      <p class="certificate-type">${isSample ? 'Sample certificate · Demonstration only' : 'Learning path certificate'}</p>
+      <h1 id="certificate-title">Certificate of Completion</h1>
+      <p>This certifies that</p>
+      <p class="certificate-recipient" id="certificate-recipient">${defaultName}</p>
+      <p>completed the learning path</p>
+      <h2>${path.title}</h2>
+      <p class="certificate-requirements">${path.courses.length} courses and the applied capstone passed</p>
+    </article>`;
+  const name = view.querySelector('#certificate-name');
+  const recipient = view.querySelector('#certificate-recipient');
+  name.addEventListener('input', () => { recipient.textContent = name.value.trim() || defaultName; });
+  view.querySelector('#print-path-certificate').addEventListener('click', () => window.print());
 }
 
 function renderCourseFinder() {

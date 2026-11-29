@@ -106,6 +106,67 @@
 .path-badge-star{font-size:1rem;line-height:1}
 .path-badge > p{margin:0;color:var(--muted);font-size:.875rem}
 .path-badge .text-link{font-size:.875rem}
+.certificate-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:end;
+  gap:12px 20px;
+  margin-bottom:20px;
+}
+.certificate-toolbar > a{margin-right:auto;align-self:center}
+.certificate-toolbar label{display:grid;gap:4px;font-size:.875rem;font-weight:700}
+.path-certificate{
+  max-width:820px;
+  margin:0 auto;
+  padding:clamp(24px,5vw,58px) clamp(16px,4vw,48px);
+  border:7px double #176752;
+  background:#fffdf6;
+  color:#192336;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.path-certificate p{margin-bottom:12px}
+.certificate-issuer{color:#146450;font-weight:800}
+.certificate-issuer span{padding-right:.25em}
+.certificate-type{
+  color:#61491f;
+  font-size:.8125rem;
+  font-weight:750;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.path-certificate h1{
+  font-family:Georgia,serif;
+  font-size:clamp(2rem,4.5vw,3.45rem);
+  line-height:1.1;
+  margin:16px 0 24px;
+}
+.certificate-recipient{
+  display:table;
+  max-width:100%;
+  margin-inline:auto;
+  padding:0 .5em .12em;
+  border-bottom:1px solid #bb8b3a;
+  color:#146450;
+  font:700 clamp(1.45rem,3.8vw,2.55rem)/1.2 Georgia,serif;
+}
+.path-certificate h2{font-size:clamp(1.25rem,3vw,1.85rem)}
+.path-certificate .certificate-requirements{margin-bottom:0;color:#546377}
+@media print{
+  body:has(#path-certificate){background:white}
+  body:has(#path-certificate) > :not(main),
+  body:has(#path-certificate) main > :not(#view),
+  body:has(#path-certificate) #view > :not(#path-certificate){display:none}
+  body:has(#path-certificate) main,
+  body:has(#path-certificate) #view{margin:0;padding:0;max-width:none}
+  #path-certificate{
+    max-width:none;
+    padding:.6in .36in;
+    background:white;
+    break-inside:avoid;
+  }
+  #path-certificate h1{font-size:31pt}
+}
 .finder{margin:25px 0;gap:9px}
 .finder-controls{display:flex;flex-wrap:wrap;gap:11px}
 .finder-controls label,#capstone-form label{display:grid;gap:6px;font-weight:650}

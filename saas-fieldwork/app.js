@@ -85,10 +85,14 @@ function render() {
     return;
   }
   if(page === 'credentials') {
+    if(id === 'certificate' || id === 'sample') {
+      renderPathCertificate(view, index, id === 'sample');
+      return;
+    }
     if(id === 'preview') {
       view.innerHTML = `<h1>Learning path badge preview</h1>
-        <p class="muted">Sample learner view after passing all 12 courses and four capstones. Your own progress is tracked on the earned badges page.</p>
-        ${renderPathBadges(learningPaths)}
+        <p class="muted">Sample learner view after passing all 12 courses and four capstones. Open any sample certificate to preview, print, or save it as a PDF.</p>
+        ${renderPathBadges(learningPaths, true)}
         <a class="btn" href="#credentials">Back to my earned badges</a>`;
       return;
     }
@@ -147,7 +151,7 @@ function say(content, sender) {
 function answer(question) {
   const q = question.toLowerCase();
   if (/progress|completed|how many/.test(q)) return `You’ve passed ${learningPaths.reduce((sum,path) => sum + academyPathProgress(path).passed, 0)} of 12 path courses. Open My learning for your next step, capstone results, and earned badges.`;
-  if (/certificat/.test(q)) return 'Pass all three lesson checks in a course, then open Certificates to print your completion certificate.';
+  if (/certificat/.test(q)) return 'Pass all three courses and the capstone in a learning path, then open Badges & certificates and select View certificate. Standalone lessons have their own certificates.';
   if (/enrol|resume/.test(q)) return 'Open the Course catalog, choose a course, and select Enroll in course. Use My learning to resume an enrolled course.';
   if (/first|recommend|start/.test(q)) return 'Start with SaaS Platform Foundations. Continue with REST APIs and Integrations, Data Import and Reporting, or Technical Troubleshooting based on your role.';
   const terms = value => value.toLowerCase().match(/[a-z]{3,}/g) ?? [];
