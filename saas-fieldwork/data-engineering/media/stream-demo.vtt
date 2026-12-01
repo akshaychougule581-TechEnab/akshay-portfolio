@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.840
+The dashboard shows one incorrect answer.
+Two more answers were sent during that
+
+00:00:03.840 --> 00:00:07.680
+window but arrived late.
+
+00:00:08.500 --> 00:00:13.524
+Allow two minutes after the window closes.
+The answer received at ten sixteen counts.
+
+00:00:13.524 --> 00:00:18.548
+The answer at ten twenty is saved for
+backfill.
+
+00:00:19.417 --> 00:00:24.366
+Replay the affected window using the event
+IDs. The dashboard should show three
+
+00:00:24.366 --> 00:00:29.315
+unique incorrect answers. Compare that
+with the source.
+

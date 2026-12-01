@@ -1,72 +1,172 @@
 'use strict';
-const cohort = new Set(['E-101','E-102','E-103','E-104','E-105']);
-const events = ['E-101','E-101','E-103','E-999','E-104'];
-const questions = [
-  ['Which records define the denominator?', ['All incoming events','The five eligible enrollments','Only passed enrollments'], 1, 'Use the eligible cohort as the denominator.'],
-  ['Why does E-101 appear twice in the raw events?', ['Two events can refer to the same enrollment','It belongs to two learners','Two event IDs prove two completions'], 0, 'An event ID identifies an event. The enrollment ID tells you which enrollment completed.'],
-  ['What should happen to E-999 in this cohort report?', ['Count it as passed','Replace its ID with a missing enrollment','Exclude it from the calculation and investigate it separately'], 2, 'The event has no match in the eligible cohort.'],
-  ['What rate should the dashboard show?', ['100%','80%','60%'], 2, 'Three eligible completions divided by five eligible enrollments is 60%.']
-];
-const get = id => document.getElementById(id);
-const progressKey = 'fieldwork:data-engineering:beginner:v1';
-let progress = {lab:false, quiz:false};
-try { progress = JSON.parse(localStorage.getItem(progressKey)) || progress; } catch {}
-function showCompletion() {
-  get('completion').textContent = progress.lab && progress.quiz ? 'Course complete. You verified the completion rate and passed the quiz.' : '';
+
+const main = document.getElementById('content');
+const level = new URLSearchParams(location.search).get('level');
+const path = Object.hasOwn(paths, level) ? paths[level] : null;
+const progressKey = 'fieldwork:data-engineering-paths:v1';
+
+function readProgress() {
+  try { return JSON.parse(localStorage.getItem(progressKey)) || {}; } catch { return {}; }
 }
-function saveProgress() {
-  try { localStorage.setItem(progressKey, JSON.stringify(progress)); } catch {}
-  showCompletion();
+
+function isComplete(progress) {
+  return progress?.lab === true && progress?.quiz === true && Array.isArray(progress.checks) && [0,1,2].every(index => progress.checks.includes(index));
 }
-document.querySelectorAll('[data-answer]').forEach(button => {
-  button.onclick = () => {
-    get('check').textContent = button.dataset.answer === 'one' ? 'Correct. Both events point to one enrollment.' : 'Try again. Compare the enrollment ID on the two events.';
+
+function pathUrl(id) {
+  return '?series=1&level=' + id;
+}
+
+function renderSeries() {
+  const all = readProgress();
+  main.innerHTML = '<section class="hero"><p class="eyebrow">Three learning paths</p><h1>Data Engineering for SaaS</h1>' +
+    '<p>Help a bootcamp instructor see which quiz questions need reteaching. Start with data quality, then build a repeatable batch job and recover a live report.</p></section>' +
+    '<section class="series-paths" aria-label="Choose a learning path">' + Object.entries(paths).map(([id, item]) => {
+      const saved = all[id];
+      return '<article class="path-card"><p class="eyebrow">' + item.label + ' · ' + item.time + '</p><h2>' + item.title +
+        '</h2><p>' + item.summary + '</p><p class="small">3 lessons · 2 videos · 1 simulation · final quiz</p>' +
+        '<a class="button" href="' + pathUrl(id) + '">' + (isComplete(saved) ? 'Review ' : saved ? 'Continue ' : 'Start ') + item.label.toLowerCase() + '</a></article>';
+    }).join('') + '</section>';
+}
+
+function checkMarkup(question, index) {
+  const [prompt, options] = question;
+  return '<div class="checkpoint" data-check="' + index + '"><h3>Your turn</h3><p>' + prompt + '</p><div class="button-row">' +
+    options.map((option, choice) => '<button class="secondary" type="button" data-choice="' + choice + '" aria-pressed="false">' + option + '</button>').join('') +
+    '</div><p class="check-feedback" role="status"></p></div>';
+}
+
+function conceptMarkup(concept, index) {
+  const question = checkMarkup(concept.questions[0], index);
+  const explanation = (concept.table ? dataTable(concept.table.headers, concept.table.rows, concept.title) : '') +
+    (concept.detail ? '<p class="concept-detail">' + concept.detail + '</p>' : '') +
+    (concept.code ? '<pre><code>' + concept.code + '</code></pre>' : '');
+  const firstScenario = level === 'beginner' && index === 0;
+  return '<section id="lesson-' + (index + 1) + '"><p class="eyebrow">Lesson ' + (index + 1) + ' of 3</p><h2>' + concept.title +
+    '</h2><p>' + concept.intro + '</p>' + (firstScenario ? question +
+      '<div class="scenario-explanation" hidden>' + explanation + '</div>' : explanation + question) + '</section>';
+}
+
+function videoMarkup([id, title, version, poster]) {
+  const suffix = version ? '?v=' + version : '';
+  return '<article class="video-lesson"><h3>' + title + '</h3><video controls preload="metadata" playsinline aria-label="' +
+    title + '"' + (poster ? ' poster="media/' + poster + '"' : '') + '><source src="media/' + id + '.mp4' + suffix +
+    '" type="video/mp4"><track kind="captions" src="media/' + id + '.vtt' + suffix +
+    '" srclang="en" label="English"></video><details><summary>Read the transcript</summary>' +
+    narration[id].map(line => '<p>' + line + '</p>').join('') + '</details></article>';
+}
+
+function quizMarkup(questions) {
+  return '<form id="assessment">' + questions.map(([prompt, options], index) =>
+    '<fieldset><legend>' + (index + 1) + '. ' + prompt + '</legend>' + options.map((option, choice) =>
+    '<label><input type="radio" name="q' + index + '" value="' + choice + '" required> ' + option + '</label>'
+    ).join('') + '<p id="feedback-' + index + '" hidden></p></fieldset>'
+  ).join('') + '<button type="submit">Check my answers</button></form><p id="score" role="status"></p>';
+}
+
+function renderPath() {
+  document.title = path.title + ' | SaaS Fieldwork';
+  const saved = readProgress()[level] || {};
+  const progress = {
+    checks:Array.isArray(saved.checks) ? saved.checks : [],
+    lab:saved.lab === true,
+    quiz:saved.quiz === true
   };
-});
-function showEvents(decisions) {
-  get('events').innerHTML = events.map((enrollment, index) =>
-    '<tr><td>EV-0' + (index + 1) + '</td><td>' + enrollment + '</td><td>' + decisions[index] + '</td></tr>'
-  ).join('');
-}
-showEvents(events.map(() => 'Awaiting run'));
-get('pipeline').onsubmit = event => {
-  event.preventDefault();
-  const {dedupe, eligible} = event.currentTarget.elements;
-  const seen = new Set();
-  let counted = 0;
-  const decisions = events.map(enrollment => {
-    if (eligible.checked && !cohort.has(enrollment)) return 'Excluded · outside cohort';
-    if (dedupe.checked && seen.has(enrollment)) return 'Excluded · repeated enrollment';
-    seen.add(enrollment);
-    counted++;
-    return 'Included';
-  });
-  showEvents(decisions);
-  const verified = dedupe.checked && eligible.checked;
-  get('report').textContent = counted + ' counted out of ' + cohort.size + ' enrollments · ' + Math.round(counted / cohort.size * 100) + '%. ' +
-    (verified ? 'Verified. Three distinct eligible enrollments completed.' : 'Check the repeated enrollment and the event from outside the cohort before publishing.');
-  if (verified) {
-    progress.lab = true;
-    saveProgress();
+  main.innerHTML = '<section class="hero"><p class="eyebrow">Data Engineering for SaaS · ' + path.label + ' · ' + path.time +
+    '</p><h1>' + path.title + '</h1><p>' + path.summary + '</p><a class="button" href="#lesson-1">Start the lessons</a></section>' +
+    '<nav class="lesson-nav" aria-label="Learning path sections"><a href="#lesson-1">Lessons</a><a href="#watch">Videos</a>' +
+    '<a href="#lab">Simulation</a><a href="#quiz">Final quiz</a><a href="./?series=1">All levels</a></nav>' +
+    path.concepts.map(conceptMarkup).join('') +
+    '<section id="watch"><p class="eyebrow">Watch</p><h2>From concept to practice</h2><div class="video-grid">' +
+    path.videos.map(videoMarkup).join('') + '</div></section>' +
+    '<section id="lab"><p class="eyebrow">Capstone simulation</p><h2>' + path.labTitle + '</h2><p>' + path.labIntro +
+    '</p><ol class="pipeline-flow" aria-label="Data flow">' +
+    path.flow.map(step => '<li>' + step + '</li>').join('') + '</ol><div id="simulation"></div></section>' +
+    '<section id="quiz"><p class="eyebrow">Assessment</p><h2>Check your understanding</h2><p>Answer the three lesson checks, complete the simulation, and score at least 3 out of 4 on this quiz.</p>' +
+    quizMarkup(path.quiz) + '</section>' +
+    '<section id="progress"><h2>Path progress</h2><p id="progress-status" role="status"></p>' +
+    '<div id="credential" hidden><span class="path-badge">✓ ' + path.label + ' path completed</span>' +
+    '<div class="button-row"><label>Your name <input id="certificate-name" maxlength="80" autocomplete="name"></label><button id="print-certificate" type="button">Print certificate</button></div>' +
+    '</div><a class="text-link" href="./?series=1">Browse the other levels</a></section>' +
+    (path.sources ? '<section class="sources"><h2>Further reading</h2>' + path.sources.map(([label, url]) => '<a href="' + url + '">' + label + '</a>').join('') + '</section>' : '');
+
+  function updateProgress(save = false) {
+    if (save) {
+      const all = readProgress();
+      const latest = all[level];
+      if (latest) {
+        if (Array.isArray(latest.checks)) progress.checks = [...new Set([...progress.checks, ...latest.checks])];
+        progress.lab ||= latest.lab === true;
+        progress.quiz ||= latest.quiz === true;
+      }
+      try { localStorage.setItem(progressKey, JSON.stringify({...all, [level]:progress})); } catch {}
+    }
+    const complete = isComplete(progress);
+    const total = [0,1,2].filter(index => progress.checks.includes(index)).length;
+    document.getElementById('progress-status').textContent = complete ? 'Learning path complete.' :
+      total + ' of 3 lesson checks · Simulation ' + (progress.lab ? 'complete' : 'pending') + ' · Quiz ' + (progress.quiz ? 'passed' : 'pending');
+    document.getElementById('credential').hidden = !complete;
   }
-};
-get('questions').innerHTML = questions.map(([prompt, options], index) => {
-  const choices = options.map((option, choice) => '<label><input type="radio" name="q' + index + '" value="' + choice + '" required> ' + option + '</label>').join('');
-  return '<fieldset><legend>' + (index + 1) + '. ' + prompt + '</legend>' + choices + '<p id="feedback-' + index + '" hidden></p></fieldset>';
-}).join('');
-get('assessment').onsubmit = event => {
-  event.preventDefault();
-  const answers = new FormData(event.currentTarget);
-  let score = 0;
-  questions.forEach(([, , answer, feedback], index) => {
-    const correct = Number(answers.get('q' + index)) === answer;
-    score += Number(correct);
-    const message = get('feedback-' + index);
-    message.hidden = false;
-    message.textContent = (correct ? 'Correct. ' : 'Review this. ') + feedback;
+
+  document.querySelectorAll('[data-check]').forEach(box => {
+    const index = Number(box.dataset.check);
+    const [, , correct, feedback] = path.concepts[index].questions[0];
+    const buttons = [...box.querySelectorAll('[data-choice]')];
+    const explanation = box.nextElementSibling?.classList.contains('scenario-explanation') ? box.nextElementSibling : null;
+    function reflect(choice) {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(Number(button.dataset.choice) === choice));
+      box.querySelector('[role="status"]').textContent = (choice === correct ? 'Correct. ' : 'Review this. ') + feedback;
+      if (explanation) explanation.hidden = false;
+    }
+    if (progress.checks.includes(index)) reflect(correct);
+    box.onclick = event => {
+      const button = event.target.closest('[data-choice]');
+      if (!button) return;
+      const choice = Number(button.dataset.choice);
+      reflect(choice);
+      if (choice === correct && !progress.checks.includes(index)) {
+        progress.checks.push(index);
+        updateProgress(true);
+      }
+    };
   });
-  if (score >= 3) progress.quiz = true;
-  get('score').textContent = 'Score: ' + score + ' / 4. ' + (score >= 3 ? 'Quiz passed.' : 'Review the feedback and try again.');
-  saveProgress();
-};
-showCompletion();
+
+  mountLab(level, document.getElementById('simulation'), () => {
+    progress.lab = true;
+    updateProgress(true);
+  });
+
+  document.getElementById('assessment').onsubmit = event => {
+    event.preventDefault();
+    const answers = new FormData(event.currentTarget);
+    let score = 0;
+    path.quiz.forEach(([, , answer, feedback], index) => {
+      const correct = Number(answers.get('q' + index)) === answer;
+      score += Number(correct);
+      const message = document.getElementById('feedback-' + index);
+      message.hidden = false;
+      message.textContent = (correct ? 'Correct. ' : 'Review this. ') + feedback;
+    });
+    if (score >= 3) progress.quiz = true;
+    document.getElementById('score').textContent = 'Score: ' + score + ' / 4. ' +
+      (score >= 3 ? 'Quiz passed. See Path progress for the completion status.' : 'Review the feedback and try again.');
+    updateProgress(true);
+  };
+
+  document.getElementById('print-certificate').onclick = () => {
+    if (!isComplete(progress)) return;
+    const certificate = document.createElement('article');
+    certificate.className = 'print-certificate';
+    const recipient = document.getElementById('certificate-name').value.trim() || 'Learner';
+    certificate.innerHTML = '<p>SaaS Fieldwork</p><h1>Certificate of Completion</h1><p class="recipient"></p><h2>' +
+      path.title + '</h2><p>Data Engineering for SaaS · ' + path.label + '</p><p>Lesson checks, simulation, and final quiz completed</p>';
+    certificate.querySelector('.recipient').textContent = recipient;
+    document.body.append(certificate);
+    window.print();
+    certificate.remove();
+  };
+  updateProgress();
+}
+
+if (path) renderPath();
+else renderSeries();

@@ -1,38 +1,35 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.765
-Here's the simulator. We have five events,
-and five enrollments. Run it with both
+00:00:00.000 --> 00:00:03.552
+With both checks off, the report counts
+five events. Five out of five gives one
 
-00:00:03.765 --> 00:00:07.531
-rules off and you get a hundred percent.
+00:00:03.552 --> 00:00:07.104
+hundred percent.
 
-00:00:07.531 --> 00:00:11.429
-Look at the first two rows. They point to
-the same enrollment.
+00:00:07.554 --> 00:00:11.821
+Look at the first two rows. They have the
+same enrollment number.
 
-00:00:11.429 --> 00:00:15.056
-Apply the first rule and run it again.
-That repeated enrollment now counts once,
+00:00:12.667 --> 00:00:16.027
+Turn on the first check. The repeat event
+is excluded. Four out of five gives eighty
 
-00:00:15.056 --> 00:00:18.683
-and the rate drops to eighty percent.
+00:00:16.027 --> 00:00:19.387
+percent.
 
-00:00:18.683 --> 00:00:22.147
-There's one more issue. The highlighted
-row is gone, but another event still
+00:00:19.837 --> 00:00:24.274
+Now look at the fourth row. Its enrollment
+is outside our group.
 
-00:00:22.147 --> 00:00:25.611
-belongs outside our cohort.
+00:00:25.167 --> 00:00:29.604
+Turn on the second check. Now the fourth
+row is excluded too.
 
-00:00:25.611 --> 00:00:30.603
-Turn on the second rule. The event with no
-matching enrollment drops out too.
+00:00:30.054 --> 00:00:34.289
+Three eligible people finished out of
+five. The verified result is sixty
 
-00:00:30.603 --> 00:00:34.440
-We're left with three completions out of
-five. That's sixty percent. Your turn: try
-
-00:00:34.440 --> 00:00:38.277
-the switches in the simulation.
+00:00:34.289 --> 00:00:38.523
+percent. Now try both checks yourself.
 

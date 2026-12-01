@@ -1,21 +1,19 @@
-<!doctype html><html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From raw data to a reliable report | SaaS Fieldwork</title><link rel="stylesheet" href="course.css"><script src="course.js" defer></script></head>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Engineering for SaaS | SaaS Fieldwork</title>
+<meta name="description" content="Three self-paced data engineering paths with instructor videos, demonstrations, simulations, and quizzes.">
+<link rel="stylesheet" href="course.css?v=learning-paths-1">
+<script defer src="paths.js?v=1"></script>
+<script defer src="narration.js?v=1"></script>
+<script defer src="labs.js?v=1"></script>
+<script defer src="course.js?v=learning-paths-1"></script>
+</head>
 <body>
-<header><a href="../">◆ SaaS Fieldwork</a><span>Data Engineering for SaaS</span></header>
-<main>
-<section class="hero"><p class="eyebrow">Beginner · Course 1 · 15 min</p><h1>From raw data to a reliable report</h1><p>Fieldwork’s dashboard says everyone completed a course. The underlying records tell a different story. Find out what went wrong and publish a rate you can explain.</p><a class="button" href="#learn">Start the course</a></section>
-<nav aria-label="Course sections"><a href="#learn">Learn</a><a href="#demo">Watch the demo</a><a href="#lab">Try the simulation</a><a href="#quiz">Take the quiz</a></nav>
-<section id="learn"><p class="eyebrow">Learn</p><h2>Why a report needs a pipeline</h2><p>Teams can produce reports by exporting files and cleaning them by hand. A repeatable pipeline makes those cleanup decisions explicit so the team can rerun them and explain the result.</p>
-<video controls preload="metadata" poster="media/instructor.jpg" playsinline aria-label="AI-narrated lesson about reliable completion reporting"><source src="media/instructor.mp4?v=narration-2" type="video/mp4"><track kind="captions" src="media/instructor.vtt?v=narration-2" srclang="en" label="English" default></video>
-<p class="caption">Instructor lesson · AI narration</p><details><summary>Read the lesson transcript</summary><div id="instructor-transcript"><p>Imagine your dashboard says everyone finished the course. Sounds great, right? Let's check what that number is counting.</p><p>A data pipeline collects records, applies a few rules, and turns those records into a report you can explain.</p><p>Here's the difference. An enrollment puts someone in the group we're reporting on. An event tells us what the system recorded.</p><p>If two events point to the same enrollment, that still counts as one completion.</p><p>Start with two checks. Count each enrollment once. Then check whether that enrollment belongs to this cohort.</p><p>Set aside any event you can't match. Someone can investigate it later.</p><p>Now the calculation is simple. Divide the number of valid completions by the number of eligible enrollments.</p><p>In the demo, we'll see why five incoming events turn into just three valid completions.</p></div></details>
-<figure><ol class="flow"><li><strong>Collect</strong><span>Enrollment and event records</span></li><li><strong>Validate</strong><span>Match events to the cohort</span></li><li><strong>Summarize</strong><span>Count unique completions</span></li><li><strong>Report</strong><span>Divide by cohort enrollments</span></li></ol><figcaption>In this exercise, each eligible learner has one enrollment.</figcaption></figure>
-<div class="checkpoint"><h3>Quick check</h3><p>If one enrollment sends the same completion twice, what should the report count?</p><button type="button" class="secondary" data-answer="two">Two completions</button> <button type="button" class="secondary" data-answer="one">One completion</button><p id="check" role="status"></p></div></section>
-<section id="demo"><p class="eyebrow">Worked example</p><h2>Watch the reported rate drop from 100% to 60%</h2><p>Follow the records through the pipeline and watch what changes when the two quality rules are applied.</p>
-<video controls preload="metadata" poster="media/demo.jpg" playsinline aria-label="Demonstration of completion reporting"><source src="media/demo.mp4?v=narration-2" type="video/mp4"><track kind="captions" src="media/demo.vtt?v=narration-2" srclang="en" label="English" default></video>
-<details><summary>Read the demo transcript</summary><div id="demo-transcript"><p>Here's the simulator. We have five events, and five enrollments. Run it with both rules off and you get a hundred percent.</p><p>Look at the first two rows. They point to the same enrollment.</p><p>Apply the first rule and run it again. That repeated enrollment now counts once, and the rate drops to eighty percent.</p><p>There's one more issue. The highlighted row is gone, but another event still belongs outside our cohort.</p><p>Turn on the second rule. The event with no matching enrollment drops out too.</p><p>We're left with three completions out of five. That's sixty percent. Your turn: try the switches in the simulation.</p></div></details></section>
-<section id="lab"><p class="eyebrow">Simulation</p><h2>Run the reporting pipeline</h2><p>Inspect the incoming events, choose your cleanup rules, and run the pipeline again. The activity uses fictional records.</p>
-<div class="lab"><div><p><strong>Eligible enrollments:</strong> E-101, E-102, E-103, E-104, E-105</p><div class="table-wrap" tabindex="0" aria-label="Incoming events"><table><caption>Incoming completion events</caption><thead><tr><th scope="col">Event</th><th scope="col">Enrollment</th><th scope="col">Decision</th></tr></thead><tbody id="events"></tbody></table></div></div>
-<form id="pipeline"><label><input type="checkbox" name="dedupe"> Count each enrollment once</label><label><input type="checkbox" name="eligible"> Keep only eligible enrollments</label><button type="submit">Run pipeline</button><output id="report" role="status">Run the pipeline to see the reported rate.</output></form></div></section>
-<section id="quiz"><p class="eyebrow">Assessment</p><h2>Can you explain the result?</h2><p>Score at least 3 out of 4 and complete the simulation to finish the course. You can retry the quiz.</p><form id="assessment"><div id="questions"></div><button type="submit">Check my answers</button></form><p id="score" role="status"></p><p id="completion" role="status"></p></section>
-</main></body></html>
+<header><a href="../">◆ SaaS Fieldwork</a><a href="./?series=1">Data Engineering for SaaS</a></header>
+<main id="content"></main>
+<noscript><p>Enable JavaScript to open the learning paths and run the simulations.</p></noscript>
+</body>
+</html>

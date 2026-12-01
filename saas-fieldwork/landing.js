@@ -78,6 +78,23 @@ const pathOutcomes = {
   troubleshooting:'Use logs to diagnose a failed sync and confirm the fix.'
 };
 
+function dataEngineeringSeries(showProgress = false) {
+  const progress = showProgress ? readAcademyRecord('fieldwork:data-engineering-paths:v1') : null;
+  const links = ['Beginner','Intermediate','Advanced'].map(label => {
+    const id = label.toLowerCase();
+    const item = progress?.[id];
+    const complete = item?.lab === true && item?.quiz === true && Array.isArray(item.checks) &&
+      [0,1,2].every(index => item.checks.includes(index));
+    const status = showProgress ? ' <span class="series-status">· ' + (complete ? 'Completed' : item ? 'In progress' : 'Not started') + '</span>' : '';
+    return '<li><a class="text-link" href="data-engineering/?series=1&amp;level=' + id + '">' + label + status + '</a></li>';
+  }).join('');
+  return `<section class="academy-section academy-series" aria-labelledby="data-engineering-title">
+      <div><h2 id="data-engineering-title">Data Engineering for SaaS</h2>
+      <p>Learn to validate quiz data, build a repeatable batch job, and recover a live dashboard.</p></div>
+      <ul aria-label="Data engineering levels">${links}</ul>
+    </section>`;
+}
+
 function landingHome() {
   return `<div class="landing academy-landing">
     <section class="academy-intro" aria-labelledby="academy-title">
@@ -106,12 +123,7 @@ function landingHome() {
         <a href="${pathHref(path)}"><h3>${path.title}</h3><p>${pathOutcomes[path.id] ?? path.summary}</p></a>
       </li>`).join('')}</ul>
     </section>
-    <section class="academy-section academy-pilot" aria-labelledby="data-engineering-title">
-      <div><p class="pilot-label">Beginner pilot · 15 min</p>
-      <h2 id="data-engineering-title">Data Engineering for SaaS</h2>
-      <p>Turn course activity into a reliable completion report with a video walkthrough, simulation, and quiz.</p></div>
-      <a class="btn" href="data-engineering/">Start the beginner pilot</a>
-    </section>
+    ${dataEngineeringSeries()}
     <section id="roles" class="academy-section academy-roles" aria-labelledby="roles-title">
       <h2 id="roles-title" tabindex="-1">Browse by role</h2>
       <p class="role-intro">Follow a recommended course sequence for your work.</p>
