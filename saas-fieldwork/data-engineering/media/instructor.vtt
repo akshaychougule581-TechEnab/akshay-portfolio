@@ -1,57 +1,56 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.596
-The Fieldwork dashboard says every learner
-completed a course. Before sharing that
+00:00:00.000 --> 00:00:03.467
+Imagine your dashboard says everyone
+finished the course. Sounds great, right?
 
-00:00:04.596 --> 00:00:09.191
-number, let’s check what the report is
-actually counting.
+00:00:03.467 --> 00:00:06.933
+Let's check what that number is counting.
 
-00:00:09.191 --> 00:00:13.665
-A data pipeline is a repeatable process.
-It collects records, applies rules, and
+00:00:06.933 --> 00:00:10.632
+A data pipeline collects records, applies
+a few rules, and turns those records into
 
-00:00:13.665 --> 00:00:18.140
-turns the result into a number people can
-use.
+00:00:10.632 --> 00:00:14.331
+a report you can explain.
 
-00:00:18.140 --> 00:00:21.710
-An enrollment tells us who belongs in the
-cohort. A completion event tells us what
+00:00:14.331 --> 00:00:17.989
+Here's the difference. An enrollment puts
+someone in the group we're reporting on.
 
-00:00:21.710 --> 00:00:25.280
-the training system recorded.
+00:00:17.989 --> 00:00:21.648
+An event tells us what the system
+recorded.
 
-00:00:25.280 --> 00:00:28.698
-If two messages refer to the same
-enrollment, they still represent just one
+00:00:21.648 --> 00:00:24.301
+If two events point to the same
+enrollment, that still counts as one
 
-00:00:28.698 --> 00:00:32.116
-completion for this report.
+00:00:24.301 --> 00:00:26.955
+completion.
 
-00:00:32.116 --> 00:00:35.872
-First, count each enrollment at most once.
-Then keep only completions that match the
+00:00:26.955 --> 00:00:30.336
+Start with two checks. Count each
+enrollment once. Then check whether that
 
-00:00:35.872 --> 00:00:39.628
-eligible cohort.
+00:00:30.336 --> 00:00:33.717
+enrollment belongs to this cohort.
 
-00:00:39.628 --> 00:00:43.054
-An event with no match stays available for
-investigation. It contributes zero to this
+00:00:33.717 --> 00:00:38.683
+Set aside any event you can't match.
+Someone can investigate it later.
 
-00:00:43.054 --> 00:00:46.481
-report.
+00:00:38.683 --> 00:00:42.277
+Now the calculation is simple. Divide the
+number of valid completions by the number
 
-00:00:46.481 --> 00:00:50.273
-The group of eligible enrollments gives us
-the denominator. The valid, distinct
+00:00:42.277 --> 00:00:45.872
+of eligible enrollments.
 
-00:00:50.273 --> 00:00:54.066
-completions give us the numerator.
+00:00:45.872 --> 00:00:48.696
+In the demo, we'll see why five incoming
+events turn into just three valid
 
-00:00:54.066 --> 00:01:00.041
-In the next video, watch how a raw count
-of five becomes a verified count of three.
+00:00:48.696 --> 00:00:51.520
+completions.
 

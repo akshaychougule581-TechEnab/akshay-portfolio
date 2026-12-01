@@ -71,58 +71,51 @@ function renderEventRows(items, example) {
   }).join('')}</div>`;
 }
 
-const pathPhases = {
-  foundations:'Set up',
-  integrations:'Connect',
-  'data-and-reporting':'Import and validate',
-  troubleshooting:'Troubleshoot'
+const pathOutcomes = {
+  foundations:'Set up a customer workspace and assign permissions.',
+  integrations:'Authenticate an API request and configure a webhook.',
+  'data-and-reporting':'Import customer records and verify dashboard totals.',
+  troubleshooting:'Use logs to diagnose a failed sync and confirm the fix.'
 };
 
 function landingHome() {
-  const nextEvent = upcomingEvents()[0];
-  const count = learningPaths.reduce((sum,path) => sum + path.courses.length, 0);
-  const eventSummary = nextEvent
-    ? `${nextEvent.title} · ${eventDay.format(new Date(nextEvent.start))} ${eventMonth.format(new Date(nextEvent.start))}`
-    : 'Guided labs, webinars, and live Q&A. Sample schedule available.';
   return `<div class="landing academy-landing">
     <section class="academy-intro" aria-labelledby="academy-title">
       <div>
-        <h1 id="academy-title">Practical SaaS training</h1>
-        <p>Work through a simulated SaaS rollout. Set up a workspace, connect an API, import customer data, and investigate a support issue.</p>
-        <a class="btn primary" href="#paths">Explore learning paths</a>
-        <dl class="academy-facts">
-          <div><dt>Learning paths</dt><dd>${learningPaths.length}</dd></div>
-          <div><dt>Hands-on courses</dt><dd>${count}</dd></div>
-        </dl>
+        <h1 id="academy-title">Learn SaaS by doing</h1>
+        <p>Practice the work behind a SaaS rollout, from setting up a customer workspace to diagnosing a failed sync.</p>
+        <div class="academy-actions">
+          <a class="btn primary" href="integrations/?path=foundations">Start with SaaS Foundations</a>
+          <a class="text-link" href="#learning">My learning</a>
+        </div>
       </div>
       <img class="academy-hero-image"
         src="images/saas-dashboard-hero.webp"
         srcset="images/saas-dashboard-hero-small.webp 640w, images/saas-dashboard-hero.webp 1100w"
-        sizes="(max-width: 720px) 92vw, (max-width: 1240px) 46vw, 552px"
+        sizes="(max-width: 720px) 92vw, (max-width: 1240px) 43vw, 500px"
         width="1100" height="733" fetchpriority="high"
-        alt="Laptop displaying an illustrative SaaS dashboard with customer records and a performance chart.">
+        alt="Laptop displaying an illustrative SaaS dashboard with customer records.">
     </section>
     <section id="paths" class="academy-section" aria-labelledby="paths-title">
       <div class="academy-section-head">
-        <h2 id="paths-title" tabindex="-1">Learning paths</h2>
+        <div><h2 id="paths-title" tabindex="-1">Learning paths</h2>
+        <p>Choose a skill to practice. Each path includes three courses and a capstone.</p></div>
         <a class="text-link" href="#catalog">Full course catalog</a>
       </div>
-      <ol class="academy-path-list" role="list" aria-label="Workflow covered by the four learning paths">${learningPaths.map(path => `<li>
-        <p class="academy-roadmap-phase">${pathPhases[path.id]}</p><a href="${pathHref(path)}">
-        <h3>${path.title}</h3><p>${path.summary}</p><small>${path.courses.length} courses</small>
-      </a></li>`).join('')}</ol>
+      <ul class="academy-path-list" role="list">${learningPaths.map(path => `<li>
+        <a href="${pathHref(path)}"><h3>${path.title}</h3><p>${pathOutcomes[path.id] ?? path.summary}</p></a>
+      </li>`).join('')}</ul>
     </section>
-    <section class="academy-section academy-events" aria-labelledby="data-engineering-title">
-      <div><h2 id="data-engineering-title">Data Engineering for SaaS</h2><p>Beginner pilot · Learn how to turn course activity into a reliable completion report.</p></div>
-      <a class="text-link" href="data-engineering/">Start the beginner pilot</a>
+    <section class="academy-section academy-pilot" aria-labelledby="data-engineering-title">
+      <div><p class="pilot-label">Beginner pilot · 15 min</p>
+      <h2 id="data-engineering-title">Data Engineering for SaaS</h2>
+      <p>Turn course activity into a reliable completion report with a video walkthrough, simulation, and quiz.</p></div>
+      <a class="btn" href="data-engineering/">Start the beginner pilot</a>
     </section>
     <section id="roles" class="academy-section academy-roles" aria-labelledby="roles-title">
-      <div class="academy-section-head"><h2 id="roles-title" tabindex="-1">Browse by role</h2></div>
-      <ul role="list">${personaRoutes.map(role => `<li><a href="#persona/${role.id}">${role.label}</a></li>`).join('')}</ul>
-    </section>
-    <section class="academy-section academy-events" aria-labelledby="events-title">
-      <div><h2 id="events-title">Live learning</h2><p>${eventSummary}</p></div>
-      <a class="text-link" href="#events">View event calendar</a>
+      <h2 id="roles-title" tabindex="-1">Browse by role</h2>
+      <p class="role-intro">Follow a recommended course sequence for your work.</p>
+      <ul role="list">${personaRoutes.map(role => `<li><a class="text-link" href="#persona/${role.id}">${role.label}</a></li>`).join('')}</ul>
     </section>
   </div>`;
 }
