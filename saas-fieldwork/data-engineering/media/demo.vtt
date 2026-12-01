@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.717
+The report starts with five incoming
+events and five eligible enrollments. With
+
+00:00:04.717 --> 00:00:09.434
+both rules off, the simulator shows an
+apparent one hundred percent.
+
+00:00:09.434 --> 00:00:15.100
+Look at the second row. It repeats the
+enrollment identifier in the first row.
+
+00:00:15.100 --> 00:00:19.761
+Switch on count each enrollment once, then
+run the pipeline. The second row is
+
+00:00:19.761 --> 00:00:24.422
+excluded, so the report drops to eighty
+percent.
+
+00:00:24.422 --> 00:00:29.314
+One remaining event points to an
+enrollment that is outside the cohort.
+
+00:00:29.314 --> 00:00:33.352
+Switch on keep only eligible enrollments,
+and rerun the pipeline. The event with no
+
+00:00:33.352 --> 00:00:37.389
+cohort match is excluded.
+
+00:00:37.389 --> 00:00:41.760
+Three eligible enrollments completed out
+of five. The verified result is sixty
+
+00:00:41.760 --> 00:00:46.131
+percent. Try both switches in the
+simulation next.
+

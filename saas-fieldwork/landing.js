@@ -112,6 +112,10 @@ function landingHome() {
         <h3>${path.title}</h3><p>${path.summary}</p><small>${path.courses.length} courses</small>
       </a></li>`).join('')}</ol>
     </section>
+    <section class="academy-section academy-events" aria-labelledby="data-engineering-title">
+      <div><h2 id="data-engineering-title">Data Engineering for SaaS</h2><p>Beginner pilot · Learn how to turn course activity into a reliable completion report.</p></div>
+      <a class="text-link" href="data-engineering/">Start the beginner pilot</a>
+    </section>
     <section id="roles" class="academy-section academy-roles" aria-labelledby="roles-title">
       <div class="academy-section-head"><h2 id="roles-title" tabindex="-1">Browse by role</h2></div>
       <ul role="list">${personaRoutes.map(role => `<li><a href="#persona/${role.id}">${role.label}</a></li>`).join('')}</ul>
