@@ -286,7 +286,28 @@
       border: 0;
       background: transparent;
     }
-    .screenshot-dialog::backdrop { background: #000d; }
+    .screenshot-dialog::backdrop { background-color: #000d; }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (transition-behavior: allow-discrete) {
+        .screenshot-dialog {
+          opacity: 0;
+          transform: scale(.98);
+          transition: opacity 220ms ease, transform 220ms ease,
+            display 220ms allow-discrete, overlay 220ms allow-discrete;
+        }
+        .screenshot-dialog[open] { opacity: 1; transform: scale(1); }
+        .screenshot-dialog::backdrop {
+          background-color: transparent;
+          transition: background-color 220ms ease, display 220ms allow-discrete,
+            overlay 220ms allow-discrete;
+        }
+        .screenshot-dialog[open]::backdrop { background-color: #000d; }
+        @starting-style {
+          .screenshot-dialog[open] { opacity: 0; transform: scale(.98); }
+          .screenshot-dialog[open]::backdrop { background-color: transparent; }
+        }
+      }
+    }
     .screenshot-frame { position: relative; }
     .screenshot-frame button { font: inherit; }
     .screenshot-dismiss { position: absolute; top: .5rem; right: .5rem; z-index: 1; color: #fff; background: #27272a; border: 1px solid #83838a; border-radius: .45rem; padding: .35rem .7rem; cursor: pointer; }
