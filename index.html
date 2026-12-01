@@ -274,13 +274,24 @@
     .artifact-gallery figure, .case-flow { margin: 0; }
     .artifact-gallery img { display: block; width: 100%; height: auto; border-radius: .55rem; border: 1px solid #56565b; }
     .artifact-gallery a { display: block; border-radius: .55rem; cursor: zoom-in; }
-    .screenshot-dialog { max-width: calc(100% - 2rem); max-height: calc(100% - 2rem); padding: 0; border: 0; background: transparent; }
+    .screenshot-dialog {
+      position: fixed;
+      inset: 0;
+      width: fit-content;
+      height: fit-content;
+      max-width: calc(100% - 2rem);
+      max-height: calc(100% - 2rem);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
     .screenshot-dialog::backdrop { background: #000d; }
-    .screenshot-frame { display: grid; justify-items: end; gap: .5rem; }
+    .screenshot-frame { position: relative; }
     .screenshot-frame button { font: inherit; }
-    .screenshot-dismiss { color: #fff; background: #27272a; border: 1px solid #83838a; border-radius: .45rem; padding: .35rem .7rem; cursor: pointer; }
+    .screenshot-dismiss { position: absolute; top: .5rem; right: .5rem; z-index: 1; color: #fff; background: #27272a; border: 1px solid #83838a; border-radius: .45rem; padding: .35rem .7rem; cursor: pointer; }
     .screenshot-image-button { display: block; max-width: 100%; padding: 0; border: 0; background: transparent; border-radius: .55rem; cursor: zoom-out; }
-    .screenshot-image-button img { display: block; max-width: 100%; max-height: 78vh; width: auto; height: auto; border-radius: .55rem; }
+    .screenshot-image-button img { display: block; max-width: 100%; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); width: auto; height: auto; border-radius: .55rem; }
     .artifact-gallery figcaption, .case-flow figcaption { margin-top: .6rem; font-size: .95rem; }
     .case-flow { padding: 1rem; margin-bottom: 1.35rem; border-radius: .65rem; background: #111722; }
     .more-work { margin-top: 3.5rem; }
