@@ -273,6 +273,14 @@
     .artifact-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.4rem; margin: 0 0 2rem; }
     .artifact-gallery figure, .case-flow { margin: 0; }
     .artifact-gallery img { display: block; width: 100%; height: auto; border-radius: .55rem; border: 1px solid #56565b; }
+    .artifact-gallery a { display: block; border-radius: .55rem; cursor: zoom-in; }
+    .screenshot-dialog { max-width: calc(100% - 2rem); max-height: calc(100% - 2rem); padding: 0; border: 0; background: transparent; }
+    .screenshot-dialog::backdrop { background: #000d; }
+    .screenshot-frame { display: grid; justify-items: end; gap: .5rem; }
+    .screenshot-frame button { font: inherit; }
+    .screenshot-dismiss { color: #fff; background: #27272a; border: 1px solid #83838a; border-radius: .45rem; padding: .35rem .7rem; cursor: pointer; }
+    .screenshot-image-button { display: block; max-width: 100%; padding: 0; border: 0; background: transparent; border-radius: .55rem; cursor: zoom-out; }
+    .screenshot-image-button img { display: block; max-width: 100%; max-height: 78vh; width: auto; height: auto; border-radius: .55rem; }
     .artifact-gallery figcaption, .case-flow figcaption { margin-top: .6rem; font-size: .95rem; }
     .case-flow { padding: 1rem; margin-bottom: 1.35rem; border-radius: .65rem; background: #111722; }
     .more-work { margin-top: 3.5rem; }
@@ -413,11 +421,11 @@
 
       <div class="artifact-gallery">
         <figure>
-          <a href="assets/fieldwork-paths.webp"><img src="assets/fieldwork-paths.webp" width="1145" height="476" alt="The Fieldwork curriculum organized by setup, API integration, data import, and troubleshooting" loading="lazy"></a>
+          <a href="assets/fieldwork-paths.webp" aria-haspopup="dialog"><img src="assets/fieldwork-paths.webp" width="1145" height="476" alt="The Fieldwork curriculum organized by setup, API integration, data import, and troubleshooting" loading="lazy"></a>
           <figcaption>The academy’s four paths follow the order of a customer rollout.</figcaption>
         </figure>
         <figure>
-          <a href="assets/fieldwork-lab.webp"><img src="assets/fieldwork-lab.webp" width="1080" height="720" alt="Pagination practice showing a request form alongside its simulated JSON response and next cursor" loading="lazy"></a>
+          <a href="assets/fieldwork-lab.webp" aria-haspopup="dialog"><img src="assets/fieldwork-lab.webp" width="1080" height="720" alt="Pagination practice showing a request form alongside its simulated JSON response and next cursor" loading="lazy"></a>
           <figcaption>The API simulator gives learners the JSON response and cursor they need to make the next request.</figcaption>
         </figure>
       </div>
@@ -747,7 +755,37 @@
     </div>
   </footer>
 
+  <dialog class="screenshot-dialog" aria-label="Enlarged screenshot">
+    <form class="screenshot-frame" method="dialog">
+      <button class="screenshot-dismiss" autofocus>Close</button>
+      <button class="screenshot-image-button" aria-label="Close enlarged screenshot"></button>
+    </form>
+  </dialog>
+
   <script>
+    const screenshotDialog = document.querySelector('.screenshot-dialog');
+    const screenshotImageButton = screenshotDialog.querySelector('.screenshot-image-button');
+    let screenshotTrigger;
+
+    if (typeof screenshotDialog.showModal === 'function') {
+      document.querySelectorAll('.artifact-gallery a').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          screenshotTrigger = link;
+          const image = new Image();
+          image.src = link.href;
+          image.alt = link.querySelector('img').alt;
+          screenshotImageButton.replaceChildren(image);
+          screenshotDialog.showModal();
+        });
+      });
+      screenshotDialog.addEventListener('click', event => {
+        if (event.target === screenshotDialog) screenshotDialog.close();
+      });
+      screenshotDialog.addEventListener('close', () => screenshotTrigger?.focus({preventScroll: true}));
+    }
+
     document.getElementById('fieldwork-open').addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
