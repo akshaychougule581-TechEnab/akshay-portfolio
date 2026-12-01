@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LMS Admin | SaaS Fieldwork</title>
-<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="admin.css?v=admin-workspace">
 <link rel="stylesheet" href="mode-switch.css">
 <script defer src="integrations/content.js"></script>
 <script defer src="integrations/paths.js"></script>
-<script defer src="admin.js"></script>
+<script defer src="admin.js?v=admin-workspace"></script>
 </head>
 <body>
 <header><a class="brand" href="./"><span aria-hidden="true">◈</span> SaaS Fieldwork</a><div class="academy-mode-switch" role="group" aria-label="Academy mode"><a href="./#learning">Learner</a><a href="admin.html" aria-current="true">Admin</a></div></header>
@@ -26,17 +26,21 @@
     </form>
   </section>
   <section id="dashboard" hidden aria-labelledby="dashboard-title">
-    <div class="row"><h2 id="dashboard-title" tabindex="-1">Enrollment dashboard</h2><button class="secondary" id="logout">Sign out</button></div>
+    <div class="row"><h2 id="dashboard-title" tabindex="-1">Admin workspace</h2><button class="secondary" id="logout">Sign out</button></div>
+    <nav class="workspace-nav" aria-label="Admin workspace">
+      <a href="#learners">Learners</a><a href="#catalog-admin">Catalog</a><a href="#reports">Reports</a>
+    </nav>
     <dl class="stats">
       <div><dt>Demo learners</dt><dd id="learners-count"></dd></div>
       <div><dt>Course enrollments</dt><dd id="enrollments-count"></dd></div>
       <div><dt>Completed enrollments</dt><dd id="completed-count"></dd></div>
     </dl>
-    <section class="panel cohort" aria-labelledby="cohort-title">
-      <h3 id="cohort-title">Demo cohort</h3>
+    <section class="panel cohort" id="learners" aria-labelledby="cohort-title">
+      <h3 id="cohort-title">Learners and enrollments</h3>
       <div class="filters">
         <label>Find learner <input id="learner-search" type="search" placeholder="Search by name or role"></label>
         <label>Filter by learning path <select id="path-filter"></select></label>
+        <label>Enrollment status <select id="status-filter"><option value="">Any status</option></select></label>
       </div>
       <p id="result-count" role="status"></p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable cohort table">
@@ -54,7 +58,31 @@
         <label>Additional course <select name="course" required></select></label>
         <button type="submit">Enroll learner</button>
       </form>
+      <form id="path-enroll-form">
+        <label>Learning path <select name="path" required></select></label>
+        <button type="submit">Assign learning path</button>
+      </form>
       <p id="save-feedback" role="status"></p>
+    </section>
+    <section class="panel admin-section" id="catalog-admin" aria-labelledby="catalog-admin-title">
+      <h3 id="catalog-admin-title">Course catalog</h3>
+      <p>Browse the published demo paths and open each course as a learner.</p>
+      <div class="catalog-grid" id="admin-catalog"></div>
+    </section>
+    <section class="panel admin-section" id="reports" aria-labelledby="reports-title">
+      <h3 id="reports-title">Enrollment reports</h3>
+      <p>See course outcomes for the demo cohort. CSV exports one row per course enrollment.</p>
+      <div class="filters">
+        <label>Report path <select id="report-path"></select></label>
+        <button class="secondary" id="export-report" type="button">Download enrollment CSV</button>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable enrollment report">
+        <table>
+          <caption class="visually-hidden">Enrollment status by course</caption>
+          <thead><tr><th scope="col">Course</th><th scope="col">Enrolled</th><th scope="col">Not started</th><th scope="col">In progress</th><th scope="col">Passed</th></tr></thead>
+          <tbody id="report-rows"></tbody>
+        </table>
+      </div>
     </section>
   </section>
 </main>

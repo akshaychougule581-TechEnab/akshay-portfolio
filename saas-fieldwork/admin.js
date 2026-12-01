@@ -29,7 +29,10 @@ const dashboard = get('dashboard');
 const manage = get('manage-panel');
 const search = get('learner-search');
 const filter = get('path-filter');
+const statusFilter = get('status-filter');
+const reportPath = get('report-path');
 const enroll = get('enroll-form');
+const enrollPath = get('path-enroll-form');
 let signedIn = false;
 let stored = {};
 let selected = null;
@@ -69,6 +72,7 @@ function showSession(focus = false) {
   manageTrigger = null;
   if (signedIn) {
     renderRoster();
+    renderReport();
     if (focus) get('dashboard-title').focus();
   } else {
     login.reset();
@@ -83,7 +87,9 @@ function renderRoster() {
   get('completed-count').textContent = records.reduce((sum,learner) => sum + [...learner.courses.values()].filter(stage => stage === 2).length,0);
   const query = search.value.trim().toLowerCase();
   const matching = records.filter(learner => [learner.name,learner.role].join(' ').toLowerCase().includes(query) &&
-    (!filter.value || [...learner.courses.keys()].some(id => courseById.get(id).pathId === filter.value)));
+    [...learner.courses].some(([id, stage]) =>
+      (!filter.value || courseById.get(id).pathId === filter.value) &&
+      (statusFilter.value === '' || stage === Number(statusFilter.value))));
   get('result-count').textContent = matching.length + ' of ' + records.length + ' learners shown';
   get('roster').innerHTML = matching.map(learner => {
     const passes = [...learner.courses.values()].filter(stage => stage === 2).length;
@@ -100,7 +106,41 @@ function renderEnrollments() {
   const remaining = [...courseById.values()].filter(course => !selected.courses.has(course.id));
   enroll.elements.course.replaceChildren(new Option('Choose a course',''), ...remaining.map(course => new Option(course.title,course.id)));
   enroll.querySelector('button').disabled = remaining.length === 0;
+  const availablePaths = paths.filter(path => path.courses.some(course => !selected.courses.has(course.id)));
+  enrollPath.elements.path.replaceChildren(new Option('Choose a path',''), ...availablePaths.map(path => new Option(path.title,path.id)));
+  enrollPath.querySelector('button').disabled = availablePaths.length === 0;
 }
+
+function reportCourses() {
+  return [...courseById.values()].filter(course => !reportPath.value || course.pathId === reportPath.value);
+}
+
+function renderReport() {
+  get('report-rows').innerHTML = reportCourses().map(course => {
+    const counts = stages.map((_, stage) => records.filter(learner => learner.courses.get(course.id) === stage).length);
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    return `<tr><th scope="row">${course.title}</th><td>${total}</td>${counts.map(count => `<td>${count}</td>`).join('')}</tr>`;
+  }).join('');
+}
+
+get('export-report').onclick = () => {
+  if (!signedIn) return;
+  const rows = [['Learner', 'Role', 'Learning path', 'Course', 'Status']];
+  for (const course of reportCourses()) {
+    for (const learner of records) {
+      if (learner.courses.has(course.id)) {
+        rows.push([learner.name, learner.role, pathById.get(course.pathId).title, course.title, stages[learner.courses.get(course.id)]]);
+      }
+    }
+  }
+  const csv = rows.map(row => row.map(value => '"' + value.replaceAll('"', '""') + '"').join(',')).join('\r\n');
+  const href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = 'fieldwork-enrollments.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+};
 
 login.onsubmit = event => {
   event.preventDefault();
@@ -131,6 +171,7 @@ get('course-list').onchange = event => {
   selected.courses.set(id,stage);
   get('save-feedback').textContent = storageMessage('Course status updated.');
   renderRoster();
+  renderReport();
 };
 enroll.onsubmit = event => {
   event.preventDefault();
@@ -139,11 +180,30 @@ enroll.onsubmit = event => {
   selected.courses.set(id,0);
   renderEnrollments();
   renderRoster();
+  renderReport();
   get('save-feedback').textContent = storageMessage('Learner enrolled in ' + courseById.get(id).title + '.');
 };
+enrollPath.onsubmit = event => {
+  event.preventDefault();
+  const path = pathById.get(enrollPath.elements.path.value);
+  if (!signedIn || !selected || !path) return;
+  const missing = path.courses.filter(course => !selected.courses.has(course.id));
+  if (!missing.length) return;
+  missing.forEach(course => selected.courses.set(course.id, 0));
+  renderEnrollments();
+  renderRoster();
+  renderReport();
+  get('save-feedback').textContent = storageMessage('Assigned ' + path.title + '. Added ' + missing.length + (missing.length === 1 ? ' course.' : ' courses.'));
+};
 filter.replaceChildren(new Option('All paths',''),...paths.map(path => new Option(path.title,path.id)));
+reportPath.replaceChildren(new Option('All paths',''),...paths.map(path => new Option(path.title,path.id)));
+statusFilter.append(...stages.map((label, index) => new Option(label, String(index))));
+get('admin-catalog').innerHTML = paths.map(path => `<article><h4>${path.title}</h4><ul>${path.courses.map(course =>
+  `<li><a href="./#course-overview/${course.id}">${course.title}</a></li>`).join('')}</ul></article>`).join('');
 search.oninput = renderRoster;
 filter.onchange = renderRoster;
+statusFilter.onchange = renderRoster;
+reportPath.onchange = renderReport;
 showSession();
 window.addEventListener('pageshow',event => {
   if (!event.persisted) return;
