@@ -86,7 +86,7 @@ function dataEngineeringSeries(showProgress = false) {
     const complete = item?.lab === true && item?.quiz === true && Array.isArray(item.checks) &&
       [0,1,2].every(index => item.checks.includes(index));
     const status = showProgress ? ' <span class="series-status">· ' + (complete ? 'Completed' : item ? 'In progress' : 'Not started') + '</span>' : '';
-    return '<li><a class="text-link" href="data-engineering/?series=1&amp;level=' + id + '">' + label + status + '</a></li>';
+    return '<li><a class="text-link" href="data-engineering/?series=2&amp;level=' + id + '">' + label + status + '</a></li>';
   }).join('');
   return `<section class="academy-section academy-series" aria-labelledby="data-engineering-title">
       <div><h2 id="data-engineering-title">Data Engineering for SaaS</h2>

@@ -38,7 +38,7 @@ const paths = {
       }
     ],
     videos:[
-      ['instructor','Instructor lesson · Why a pipeline checks records','clear-voice','instructor.jpg'],
+      ['instructor','Why a pipeline checks records','on-screen-instructor','instructor.jpg'],
       ['demo','Worked demo · Verify a completion report','clear-voice','demo.jpg']
     ],
     labTitle:'Find the question to reteach',
@@ -80,7 +80,7 @@ const paths = {
         questions:[['The destination write failed. What should the checkpoint say?', ['122, because the rows were read','120, because the rows were not committed','0, regardless of prior success'], 1, 'Keep 120 so the next run can retry the missing records.']]
       }
     ],
-    videos:[['batch-lesson','Instructor lesson · Checkpoints and repeatable writes'],['batch-demo','Worked demo · Replay the same batch']],
+    videos:[['batch-lesson','Checkpoints and repeatable writes','on-screen-instructor','batch-lesson.jpg'],['batch-demo','Worked demo · Replay the same batch']],
     labTitle:'Recover a failed write, then replay the batch',
     labIntro:'You have two source rows after checkpoint 120. Pick a write rule and a checkpoint rule. Simulate a failure first, then recover and replay the input to prove the report stays at two unique events.',
     flow:['New source rows','Write by event ID','Save checkpoint','Verify replay'],
@@ -121,7 +121,7 @@ const paths = {
         questions:[['What is the best evidence that the corrected window is right?', ['The dashboard refreshed.','Its unique event IDs match the retained source for the window.','The job ran longer than before.'], 1, 'Matching IDs verifies what was counted. A successful job alone cannot show whether the right records were included.']]
       }
     ],
-    videos:[['stream-lesson','Instructor lesson · Event time and late data'],['stream-demo','Worked demo · Restore a missing answer']],
+    videos:[['stream-lesson','Event time and late data','on-screen-instructor','stream-lesson.jpg'],['stream-demo','Worked demo · Restore a missing answer']],
     labTitle:'Correct the 10:10 class window',
     labIntro:'The dashboard is missing an incorrect answer. Use event time and a two-minute live deadline, then replay the affected window with a stable event key to reconcile it.',
     flow:['Provisional total','Retained late events','Window backfill','Source reconciliation'],

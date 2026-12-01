@@ -14,7 +14,7 @@ function isComplete(progress) {
 }
 
 function pathUrl(id) {
-  return '?series=1&level=' + id;
+  return '?series=2&level=' + id;
 }
 
 function renderSeries() {
@@ -25,7 +25,8 @@ function renderSeries() {
       const saved = all[id];
       return '<article class="path-card"><p class="eyebrow">' + item.label + ' · ' + item.time + '</p><h2>' + item.title +
         '</h2><p>' + item.summary + '</p><p class="small">3 lessons · 2 videos · 1 simulation · final quiz</p>' +
-        '<a class="button" href="' + pathUrl(id) + '">' + (isComplete(saved) ? 'Review ' : saved ? 'Continue ' : 'Start ') + item.label.toLowerCase() + '</a></article>';
+        '<a class="button" href="' + pathUrl(id) + '">' + (isComplete(saved) ? 'Review ' : saved ? 'Continue ' : 'Start ') + item.label.toLowerCase() +
+        '</a><a class="text-link" href="' + pathUrl(id) + '#watch" aria-label="Watch ' + item.label.toLowerCase() + ' instructor video">Watch instructor video</a></article>';
     }).join('') + '</section>';
 }
 
@@ -73,12 +74,16 @@ function renderPath() {
     quiz:saved.quiz === true
   };
   main.innerHTML = '<section class="hero"><p class="eyebrow">Data Engineering for SaaS · ' + path.label + ' · ' + path.time +
-    '</p><h1>' + path.title + '</h1><p>' + path.summary + '</p><a class="button" href="#lesson-1">Start the lessons</a></section>' +
-    '<nav class="lesson-nav" aria-label="Learning path sections"><a href="#lesson-1">Lessons</a><a href="#watch">Videos</a>' +
-    '<a href="#lab">Simulation</a><a href="#quiz">Final quiz</a><a href="./?series=1">All levels</a></nav>' +
-    path.concepts.map(conceptMarkup).join('') +
-    '<section id="watch"><p class="eyebrow">Watch</p><h2>From concept to practice</h2><div class="video-grid">' +
-    path.videos.map(videoMarkup).join('') + '</div></section>' +
+    '</p><h1>' + path.title + '</h1><p>' + path.summary + '</p><div class="button-row"><a class="button" href="#lesson-1">Start the lessons</a>' +
+    '<a class="hero-link" href="#watch">Watch instructor video</a></div></section>' +
+    '<nav class="lesson-nav" aria-label="Learning path sections"><a href="#lesson-1">Lessons</a><a href="#demo">Worked demo</a>' +
+    '<a href="#lab">Simulation</a><a href="#quiz">Final quiz</a><a href="./?series=2">All levels</a></nav>' +
+    conceptMarkup(path.concepts[0], 0) +
+    '<section id="watch" aria-labelledby="instructor-heading"><p class="eyebrow">AI instructor</p><h2 id="instructor-heading">Watch the instructor</h2>' +
+    videoMarkup(path.videos[0]) + '</section>' +
+    path.concepts.slice(1).map((concept, index) => conceptMarkup(concept, index + 1)).join('') +
+    '<section id="demo" aria-labelledby="demo-heading"><h2 id="demo-heading">See a worked example</h2>' +
+    videoMarkup(path.videos[1]) + '</section>' +
     '<section id="lab"><p class="eyebrow">Capstone simulation</p><h2>' + path.labTitle + '</h2><p>' + path.labIntro +
     '</p><ol class="pipeline-flow" aria-label="Data flow">' +
     path.flow.map(step => '<li>' + step + '</li>').join('') + '</ol><div id="simulation"></div></section>' +
@@ -87,7 +92,7 @@ function renderPath() {
     '<section id="progress"><h2>Path progress</h2><p id="progress-status" role="status"></p>' +
     '<div id="credential" hidden><span class="path-badge">✓ ' + path.label + ' path completed</span>' +
     '<div class="button-row"><label>Your name <input id="certificate-name" maxlength="80" autocomplete="name"></label><button id="print-certificate" type="button">Print certificate</button></div>' +
-    '</div><a class="text-link" href="./?series=1">Browse the other levels</a></section>' +
+    '</div><a class="text-link" href="./?series=2">Browse the other levels</a></section>' +
     (path.sources ? '<section class="sources"><h2>Further reading</h2>' + path.sources.map(([label, url]) => '<a href="' + url + '">' + label + '</a>').join('') + '</section>' : '');
 
   function updateProgress(save = false) {
@@ -170,3 +175,5 @@ function renderPath() {
 
 if (path) renderPath();
 else renderSeries();
+
+if (location.hash === '#watch') document.getElementById('watch')?.scrollIntoView();
