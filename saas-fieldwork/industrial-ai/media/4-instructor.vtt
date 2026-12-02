@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.405
+Imagine replacing the physical pump on a
+skid. The location label can stay on the
+
+00:00:04.405 --> 00:00:08.811
+diagram while the pump and its maintenance
+history change.
+
+00:00:09.583 --> 00:00:14.682
+A stable equipment identifier connects
+readings and work orders. Start and end
+
+00:00:14.682 --> 00:00:19.781
+dates help you attach the correct context
+when an equipment assignment changes.
+
+00:00:20.583 --> 00:00:24.370
+You will build a small model that shows
+which signals belong to an asset and which
+
+00:00:24.370 --> 00:00:28.157
+operating mode applied during maintenance.

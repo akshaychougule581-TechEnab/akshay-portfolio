@@ -90,7 +90,7 @@ function renderAcademyProgress() {
       <div class="stat"><span>Badges earned</span><strong>${totals.badges} / ${learningPaths.length}</strong></div>
     </div>
     ${suggestion ? `<section class="next-lesson"><div><p class="meta">Up next</p><h2>${suggestion.title}</h2></div><a class="btn primary" href="${suggestion.href}">${suggestion.label}</a></section>` :
-      '<section class="next-lesson"><h2>All four paths completed</h2><a class="btn primary" href="#credentials">View your badges</a></section>'}
+      '<section class="next-lesson"><h2>All four SaaS rollout paths completed</h2><a class="btn primary" href="#credentials">View your badges</a></section>'}
     <section class="path-progress-panel"><h2>Learning path progress</h2>
       ${learningPaths.map(path => {
         const progress = academyPathProgress(path);
@@ -101,6 +101,7 @@ function renderAcademyProgress() {
           <progress aria-label="${path.title} progress" value="${progress.passed + Number(progress.capstone)}" max="${path.courses.length + 1}"></progress></div>
           <a class="btn" href="${action.href}" aria-label="${action.label}: ${action.title}">${action.label}</a></article>`;
       }).join('')}
+      ${industrialEssentialsPanel()}
     </section>
   </div>`;
 }

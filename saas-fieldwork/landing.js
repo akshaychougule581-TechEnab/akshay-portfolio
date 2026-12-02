@@ -78,6 +78,30 @@ const pathOutcomes = {
   troubleshooting:'Use logs to diagnose a failed sync and confirm the fix.'
 };
 
+const industrialEssentialsTitle = 'Data Engineering for Industrial AI · Essentials';
+const industrialEssentialsSummary = 'Trace plant measurements, build a historian data pipeline, and publish a trusted pump dataset.';
+
+function industrialEssentialsProgress() {
+  try {
+    const progress = JSON.parse(localStorage.getItem('fieldwork:industrial-ai-essentials:v1')) || {};
+    const passed = Object.values(progress.modules || {}).filter(item => item.lab && item.quiz >= 3).length;
+    return {passed, started:progress.started, earned:Boolean(progress.awardedAt)};
+  } catch {
+    return {passed:0, started:false, earned:false};
+  }
+}
+
+function industrialEssentialsPanel() {
+  const progress = industrialEssentialsProgress();
+  const route = progress.earned ? '#credential' : '';
+  const action = progress.earned ? 'View credential' : progress.started ? 'Resume Essentials' : 'Start Essentials';
+  return `<article class="learning-panel dashboard-path"><div>
+    <h3><a class="text-link" href="industrial-ai/">${industrialEssentialsTitle}</a></h3>
+    <p>${progress.passed} of 5 modules passed · Capstone ${progress.earned ? 'passed' : 'pending'}</p>
+    <progress aria-label="Industrial AI Essentials modules passed" value="${progress.passed}" max="5"></progress>
+    </div><a class="btn" href="industrial-ai/${route}">${action}</a></article>`;
+}
+
 function landingHome() {
   return `<div class="landing academy-landing">
     <section class="academy-intro" aria-labelledby="academy-title">
@@ -99,12 +123,14 @@ function landingHome() {
     <section id="paths" class="academy-section" aria-labelledby="paths-title">
       <div class="academy-section-head">
         <div><h2 id="paths-title" tabindex="-1">Learning paths</h2>
-        <p>Choose a skill to practice. Each path includes three courses and a capstone.</p></div>
+        <p>Choose a learning path with hands-on practice and a capstone.</p></div>
         <a class="text-link" href="#catalog">Full course catalog</a>
       </div>
       <ul class="academy-path-list" role="list">${learningPaths.map(path => `<li>
         <a href="${pathHref(path)}"><h3>${path.title}</h3><p>${pathOutcomes[path.id] ?? path.summary}</p></a>
-      </li>`).join('')}</ul>
+      </li>`).join('')}<li>
+        <a href="industrial-ai/"><h3>${industrialEssentialsTitle}</h3><p>${industrialEssentialsSummary}</p><p>5 modules · 1 capstone</p></a>
+      </li></ul>
     </section>
     <section id="roles" class="academy-section academy-roles" aria-labelledby="roles-title">
       <h2 id="roles-title" tabindex="-1">Browse by role</h2>

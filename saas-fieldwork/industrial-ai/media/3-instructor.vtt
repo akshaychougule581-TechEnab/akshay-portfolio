@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.954
+A reliability engineer can review trends
+tomorrow morning. An operator may need an
+
+00:00:03.954 --> 00:00:07.908
+alarm in seconds. Ask how soon each person
+must act before choosing a processing
+
+00:00:07.908 --> 00:00:11.861
+pattern.
+
+00:00:12.667 --> 00:00:17.637
+When summarizing a time series, store a
+clear timestamp, keep coverage counts, and
+
+00:00:17.637 --> 00:00:22.608
+set a limit on how far back the pipeline can
+borrow a process load value.
+
+00:00:23.417 --> 00:00:28.003
+The output matters only if someone can
+recreate it. Your lab ends with a dataset
+
+00:00:28.003 --> 00:00:32.590
+and enough instructions for a colleague to
+run the process.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.992
+Start with the stable equipment identifier.
+The current tag name is a descriptive field.
+
+00:00:04.992 --> 00:00:09.984
+Store the source tag and engineering unit in
+the time series table.
+
+00:00:10.750 --> 00:00:14.878
+Link the work order to the same asset
+record. Then use the work time to find an
+
+00:00:14.878 --> 00:00:19.006
+operating event whose time interval contains
+it.
+
+00:00:19.833 --> 00:00:24.868
+Before adding the list of tags, check that
+each work order appears once. An asset may
+
+00:00:24.868 --> 00:00:29.903
+have multiple tags, so joining them directly
+can multiply the rows.

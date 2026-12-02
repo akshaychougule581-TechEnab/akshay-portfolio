@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.157
+At nine eighteen, the nearest earlier load
+reading is from nine o’clock. The reading is
+
+00:00:03.157 --> 00:00:06.315
+eighteen minutes old.
+
+00:00:07.083 --> 00:00:11.499
+There is another reading two minutes later.
+It would be available in hindsight, but the
+
+00:00:11.499 --> 00:00:15.915
+alignment uses only readings observed at the
+time or earlier.
+
+00:00:16.667 --> 00:00:20.667
+The prior reading is too old and the
+upcoming reading is in the future. Keep the
+
+00:00:20.667 --> 00:00:24.667
+joined value empty and record it as
+unmatched.

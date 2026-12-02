@@ -40,7 +40,8 @@ function pathGrid() {
       return `<article class="card path-card"><p class="meta">${path.courses.length} courses · 1 applied capstone</p><h3>${path.title}</h3><p>${path.summary}</p>
         <label>${progress.passed} of ${path.courses.length} courses passed<progress value="${progress.passed}" max="${path.courses.length}"></progress></label>
         <a class="btn primary" href="${href}">Open learning path</a></article>`;
-    }).join('')}</div></section>`;
+    }).join('')}<article class="card path-card"><p class="meta">5 modules · 1 applied capstone</p><h3>${industrialEssentialsTitle}</h3><p>${industrialEssentialsSummary}</p>
+      <a class="btn primary" href="industrial-ai/">Open learning path</a></article></div></section>`;
 }
 const grid = items => '<div class="grid">' + items.map(card).join('') + '</div>';
 function render() {
@@ -97,7 +98,8 @@ function render() {
       return;
     }
     const items = courses.filter(passed);
-    view.innerHTML = '<h1>Badges and certificates</h1><h2>Learning path badges</h2>' + renderPathBadges() + '<p><a class="text-link" href="#credentials/preview">Preview all four badges</a></p><div class="row"><h2>Standalone lesson certificates</h2></div><p class="muted">Pass every lesson check in a standalone course to earn its portfolio demo certificate.</p>' + (items.length ? '<div class="grid">' + items.map(c => `<article class="card"><div class="art">☆</div><h3>${c.title}</h3><p>Course completion certificate</p><button data-cert="${c.id}">Print certificate</button></article>`).join('') + '</div>' : '<div class="sheet">Your earned certificates will appear here.</div>');
+    const industrialCredential = industrialEssentialsProgress().earned ? '<div class="sheet"><a class="text-link" href="industrial-ai/#credential">' + industrialEssentialsTitle + ' badge and certificate</a></div>' : '';
+    view.innerHTML = '<h1>Badges and certificates</h1><h2>Learning path badges</h2>' + renderPathBadges() + industrialCredential + '<p><a class="text-link" href="#credentials/preview">Preview all four badges</a></p><div class="row"><h2>Standalone lesson certificates</h2></div><p class="muted">Pass every lesson check in a standalone course to earn its portfolio demo certificate.</p>' + (items.length ? '<div class="grid">' + items.map(c => `<article class="card"><div class="art">☆</div><h3>${c.title}</h3><p>Course completion certificate</p><button data-cert="${c.id}">Print certificate</button></article>`).join('') + '</div>' : '<div class="sheet">Your earned certificates will appear here.</div>');
     return;
   }
   if(page === 'course' && course) {

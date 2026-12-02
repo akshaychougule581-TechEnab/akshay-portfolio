@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.152
+Open the sample work orders. The maintenance
+note gives you a clue. The work time helps
+
+00:00:05.152 --> 00:00:10.304
+place it in context, but it does not tell
+you precisely when the noise began.
+
+00:00:11.083 --> 00:00:15.926
+Match the work order and historian tag
+inventory using the stable asset identifier.
+
+00:00:15.926 --> 00:00:20.769
+Keep both event times so their meanings
+remain visible.
+
+00:00:21.583 --> 00:00:26.597
+In the source inventory, record maintenance
+work time separately from fault onset. Ask
+
+00:00:26.597 --> 00:00:31.610
+for operator observations if the date will
+become a training label.
