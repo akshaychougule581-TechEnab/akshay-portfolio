@@ -65,7 +65,7 @@ function render() {
     return;
   }
   if(page === 'catalog') {
-    view.innerHTML = '<h1>Course catalog</h1><p class="muted">Build practical skills for SaaS implementation and customer enablement.</p>' + pathGrid() + dataEngineeringSeries() + renderCourseFinder() + '<div class="row"><h2>Standalone lessons</h2></div><div class="toolbar"><input id="search" type="search" aria-label="Search courses" placeholder="Search courses"><select id="track" aria-label="Filter by track"><option>All tracks</option><option>Integrations</option><option>Customer Enablement</option></select></div><div id="results"></div>';
+    view.innerHTML = '<h1>Course catalog</h1><p class="muted">Build practical skills for SaaS implementation and customer enablement.</p>' + pathGrid() + renderCourseFinder() + '<div class="row"><h2>Standalone lessons</h2></div><div class="toolbar"><input id="search" type="search" aria-label="Search courses" placeholder="Search courses"><select id="track" aria-label="Filter by track"><option>All tracks</option><option>Integrations</option><option>Customer Enablement</option></select></div><div id="results"></div>';
     bindCourseFinder(view);
     const search = document.querySelector('#search');
     const track = document.querySelector('#track');
@@ -80,7 +80,7 @@ function render() {
   }
   if(page === 'learning') {
     const items = courses.filter(enrolled);
-    view.innerHTML = renderAcademyProgress() + dataEngineeringSeries(true) + '<div class="row"><h2>Standalone lessons</h2></div>' + (items.length ? grid(items) :
+    view.innerHTML = renderAcademyProgress() + '<div class="row"><h2>Standalone lessons</h2></div>' + (items.length ? grid(items) :
       '<div class="sheet"><p>Your enrolled standalone lessons will appear here.</p><a class="btn" href="#catalog">Browse catalog</a></div>');
     return;
   }
