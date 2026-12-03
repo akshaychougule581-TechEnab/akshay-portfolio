@@ -320,7 +320,7 @@
     .profile-section { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1rem, 3vw, 3rem); align-items: start; padding: 2.25rem 0; border-top: 1px solid var(--border-color); }
     .profile-section h2, .profile-section h3 { margin: 0 0 .65rem; }
     .profile-section p + p { margin-top: .5rem; }
-    #projects, #saas-fieldwork, .tab-content, .profile-section { scroll-margin-top: 5rem; }
+    #projects, #cdf-bootcamp, #saas-fieldwork, .tab-content, .profile-section { scroll-margin-top: 5rem; }
     :focus-visible { outline: 2px solid #83c6ff; outline-offset: 4px; }
     @media (max-width: 800px) {
       .feature-grid, .profile-section { grid-template-columns: 1fr; }
@@ -333,8 +333,23 @@
       .nav-content { flex-wrap: wrap; height: auto; padding-block: .6rem; gap: .3rem; }
       .nav-links { gap: .7rem; flex-wrap: wrap; }
       .nav-links a { margin-left: 0; }
-      #projects, #saas-fieldwork, .tab-content, .profile-section { scroll-margin-top: 6.5rem; }
+      #projects, #cdf-bootcamp, #saas-fieldwork, .tab-content, .profile-section { scroll-margin-top: 6.5rem; }
     }
+    .bootcamp-case h4 { margin-top: 1.5rem; }
+    .bootcamp-case .cs-desc { margin-bottom: 1.5rem; color: #c3c3ca; }
+    .bootcamp-case .block-text { color: #c3c3ca; }
+    .bootcamp-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 1rem; margin: 1rem 0 1.4rem; }
+    .bootcamp-metrics div { display: flex; flex-direction: column; background: #252529; padding: 1rem; border-radius: .7rem; }
+    .bootcamp-metrics dt { color: #d6d6dc; }
+    .bootcamp-metrics dd { order: -1; color: #90c9ff; font-weight: 650; font-size: 2rem; }
+    .bootcamp-case blockquote { border-left: 3px solid #90c9ff; padding-left: 1rem; margin: 1rem 0; }
+    .bootcamp-case blockquote p { font-size: 1.1rem; }
+    .bootcamp-case blockquote cite { display: block; margin-top: .65rem; font-style: normal; color: #c3c3ca; }
+    .bootcamp-case details { padding: 1rem 0; border-block: 1px solid var(--border-color); }
+    .bootcamp-case summary { color: #90c9ff; cursor: pointer; font-weight: 600; }
+    .bootcamp-case ol { padding-left: 1.5rem; color: #d6d6dc; }
+    .bootcamp-case ol li { margin-top: .8rem; }
+    @media (min-width: 801px) { .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   </style>
 </head>
 <body>
@@ -404,6 +419,14 @@
     </div>
     <div class="feature-grid">
       <article class="feature-card">
+        <div class="card-visual shot-card"><img src="assets/cdf-bootcamp-astrazeneca.webp" width="1280" height="960" alt="AstraZeneca participants at the CDF Enablement Bootcamp" style="max-height: 12rem; object-fit: contain" loading="lazy"></div>
+        <div class="card-copy">
+          <p class="meta-label">Instructor-led technical training</p>
+          <h3><a href="#cdf-bootcamp">Cognite Data Fusion Bootcamp</a></h3>
+          <p>I led hands-on bootcamps for BD, AstraZeneca and HCLTech. All 14 HCLTech survey respondents were satisfied or very satisfied.</p>
+        </div>
+      </article>
+      <article class="feature-card">
         <div class="card-visual shot-card"><img src="assets/fieldwork-paths.webp" width="1145" height="476" alt="SaaS Fieldwork’s four learning paths and role-based entry points" loading="lazy"></div>
         <div class="card-copy">
           <p class="meta-label">Academy design · Independent project</p>
@@ -428,6 +451,36 @@
         </div>
       </article>
     </div>
+
+    <article class="cs-main bootcamp-case" id="cdf-bootcamp" aria-labelledby="bootcamp-title">
+      <h3 class="cs-title" id="bootcamp-title">Cognite Data Fusion Bootcamp</h3>
+      <p class="cs-desc">I led hands-on technical bootcamps for BD (Becton Dickinson), AstraZeneca and HCLTech. The audience was primarily data engineers and solution architects, with experience ranging from 2 to 20 years across the sessions.</p>
+      <h4 class="block-title">From online foundations to project delivery</h4>
+      <p class="block-text">Participants came in with foundational knowledge of CDF, Python, SQL and GitHub. My role was to guide them through the decisions that connect those skills on an industrial data project. In the labs, participants configured access, ingested source data, modeled it and used GitOps to move a solution between environments. I answered implementation questions as they worked through those handoffs.</p>
+      <details><summary>Explore the five stages of the hands-on project</summary>
+        <ol>
+          <li><strong>Data foundation.</strong> Configure a CDF project, set up access with Microsoft Entra ID service principals and initialize the environment with the CDF Toolkit.</li>
+          <li><strong>Data integration.</strong> Deploy extraction pipelines, custom extractors and Cognite Functions to ingest industrial data, backfill history and schedule updates.</li>
+          <li><strong>Data modeling.</strong> Use CDF Transformations and the Python SDK to turn staging data into asset hierarchies and structures based on the Core Data Model.</li>
+          <li><strong>Orchestration and deployment.</strong> Coordinate dependent tasks with CDF Data Workflows and use GitHub Actions to promote changes from test to production environments.</li>
+          <li><strong>Industrial use case.</strong> Validate the contextualized data and explore it with Cognite Charts, Industrial Canvas and Grafana.</li>
+        </ol>
+      </details>
+      <h4 class="block-title">Inside the bootcamps</h4>
+      <div class="artifact-gallery">
+        <figure><a href="assets/cdf-bootcamp-bd.webp" aria-haspopup="dialog"><img src="assets/cdf-bootcamp-bd.webp" width="1440" height="1080" loading="lazy" alt="BD bootcamp group gathered outside after the training session"></a><figcaption>BD · Cognite Data Fusion Bootcamp</figcaption></figure>
+        <figure><a href="assets/cdf-bootcamp-astrazeneca.webp" aria-haspopup="dialog"><img src="assets/cdf-bootcamp-astrazeneca.webp" width="1280" height="960" loading="lazy" alt="AstraZeneca bootcamp group in the classroom in front of the completion slide"></a><figcaption>AstraZeneca · CDF Enablement Bootcamp</figcaption></figure>
+      </div>
+      <h4 class="block-title">What HCLTech participants reported</h4>
+      <p class="block-text">I taught the four-day CDF Practitioner (Level 100) bootcamp in Bengaluru from 21–24 September 2026. Fourteen HCLTech participants completed the post-session survey.</p>
+      <dl class="bootcamp-metrics">
+        <div><dt>Satisfied or very satisfied</dt><dd>14/14</dd></div>
+        <div><dt>Rated the session very or extremely engaging</dt><dd>13/14</dd></div>
+        <div><dt>Average likelihood of recommending the training to a colleague</dt><dd>9.2/10</dd></div>
+      </dl>
+      <p class="block-text">Participants most often singled out the hands-on work. They described configuring a project themselves and seeing how extractors, data models and deployment fit together.</p>
+      <blockquote><p>“The trainer explained the concepts clearly, engaged participants effectively, and addressed questions promptly.”</p><cite>HCLTech participant · Post-session feedback survey</cite></blockquote>
+    </article>
 
     <article class="cs-main fieldwork-case" id="saas-fieldwork" aria-labelledby="fieldwork-title">
       <h3 class="cs-title" id="fieldwork-title">SaaS Fieldwork</h3>
@@ -787,10 +840,10 @@
     </div>
   </footer>
 
-  <dialog class="screenshot-dialog" aria-label="Enlarged screenshot">
+  <dialog class="screenshot-dialog" aria-label="Enlarged image">
     <form class="screenshot-frame" method="dialog">
       <button class="screenshot-dismiss" autofocus>Close</button>
-      <button class="screenshot-image-button" aria-label="Close enlarged screenshot"></button>
+      <button class="screenshot-image-button" aria-label="Close enlarged image"></button>
     </form>
   </dialog>
 
